@@ -115,3 +115,13 @@
 .cta .cta-sheen { position: absolute; top: -40%; bottom: -40%; left: 0; width: 26%; transform: translateX(-200%) skewX(-20deg);
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .6), transparent); }
 .fwrow { position: absolute; text-align: center; font-family: "JetBrains Mono Brand", monospace; letter-spacing: .3em; color: var(--d11-muted); }
+
+/* TikTok: one strong UI moment */
+.halo-tt { position: absolute; pointer-events: none; border-radius: 50%; filter: blur(40px);
+  background: radial-gradient(closest-side, rgba(30, 155, 255, .32), rgba(30, 155, 255, .06) 60%, transparent); }
+.pl.hero .layer img { filter: drop-shadow(0 50px 80px rgba(0, 0, 0, .7)) drop-shadow(0 0 60px rgba(30, 155, 255, .18)); }
+.pl.refl { opacity: .22; pointer-events: none;
+  -webkit-mask-image: linear-gradient(0deg, rgba(0, 0, 0, .9), transparent 40%); mask-image: linear-gradient(0deg, rgba(0, 0, 0, .9), transparent 40%); }
+.pl.refl .layer img { filter: blur(2px); }
+.chipwrap { position: absolute; display: flex; justify-content: center; }
+.chipwrap .chip { position: relative; }

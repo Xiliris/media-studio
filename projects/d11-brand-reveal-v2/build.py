@@ -46,13 +46,11 @@ TIMING = {
         "s6": [30.0, 36.0], "breath": 0.25, "reveal": 31.0, "sub": 31.6, "cta": 32.15, "btn": 32.75, "fw": 33.3, "fadeOut": 35.35,
     },
     "9x16": {
-        "W": 1080, "H": 1920, "dur": 15.0, "bpm": 120,
-        "s2": [0, 4.65], "presets": ["modern", "tactical", "minimal", "classic", "modern", "tactical"],
-        "morphs": [0.2, 0.44, 0.68, 2.7, 3.7], "sweeps": [0.2, 0.2, 0.2, 0.45, 0.45],
-        "hookA": 0.04, "hookB": 0.5, "hookOut": 1.25, "s2a": 1.45, "s2b": 1.8, "s2out": 3.95, "whip": [4.2, 4.65],
-        "s3": [4.4, 9.45], "beats": [4.6, 6.2, 7.8], "move": 0.5, "crane": [9.1, 9.45],
-        "s4": [9.2, 12.0], "appear0": 9.45, "step": 0.12, "line": 9.5, "pulses": [10.75, 11.15], "dive": [11.55, 12.0],
-        "s6": [11.8, 15.0], "reveal": 12.2, "cta": 12.75, "btn": 13.2, "fw": 13.6, "fadeOut": 14.55,
+        "W": 1080, "H": 1920, "dur": 13.0, "bpm": 120,
+        "s2": [0, 10.6], "presets": ["modern", "tactical", "minimal", "classic", "modern", "tactical", "minimal", "classic"],
+        "morphs": [2.0, 3.0, 4.0, 6.0, 7.0, 8.5, 9.5], "sweeps": [0.45] * 7,
+        "reveal0": 0.25, "revealDur": 0.95, "tA": [1.2, 4.55], "close": [4.75, 5.45], "pull": [7.3, 8.0], "tB": [7.6, 9.85],
+        "fly": [10.0, 10.6], "s6": [10.1, 13.0], "reveal": 10.55, "btn": 11.15, "fw": 11.6, "fadeOut": 12.55,
     },
 }
 
@@ -291,79 +289,40 @@ def build_16(T):
 
 # ---------------------------------------------------------------- 9:16 (independent composition)
 def build_tt(T):
+    """One strong UI moment: a single huge d11_ui panel, orbited in 3D, changing theme on the beat."""
     W, H = T["W"], T["H"]
     P = T["presets"]
     sec = {}
-    planes = [("menu", 640, 220, 360, -620, "bgp"), ("form_settings", 150, 600, 780, 0, ""), ("slots", 540, 1230, 560, 200, ""),
-              ("toast_success", 40, 1560, 780, 300, "fgp")]
-    ph = "\n".join(plane(c, x, y, w, z, P, cls, i) for i, (c, x, y, w, z, cls) in enumerate(planes))
+    pw = 780
+    ph = hfor("form_settings", pw, P)
+    px, py = (W - pw) / 2, 600
     chips = "".join(f'<span class="cl" style="opacity:{1 if k == 0 else 0}">D11 {NAME[p]}</span>' for k, p in enumerate(P))
-    sec["s2"] = f'''{tint_plane(W, H, P, cx="50%", cy="58%")}
-{name_plane(0, 1330, W, 260, 196, P)}
-<div class="stage" style="perspective:1400px;perspective-origin:50% 55%"><div class="rig">
-{ph}
+    sec["s2"] = f'''{tint_plane(W, H, P, cx="50%", cy="56%")}
+<div class="halo-tt" style="left:{W / 2 - 560:.0f}px;top:{py + ph / 2 - 560:.0f}px;width:1120px;height:1120px;opacity:0"></div>
+<div class="stage" style="perspective:1500px;perspective-origin:50% 52%"><div class="rig">
+{plane("form_settings", px, py, pw, 0, P, "hero", 0)}
 </div></div>
-<div class="scrim-t" style="height:760px;opacity:0"></div>
-{kt("hookA", "ONE UI.", y=290, size=156, center=True, W=W, extra="font-weight:800;letter-spacing:-.02em")}
-{kt("hookB", "EVERY *STYLE.*", y=470, size=104, center=True, W=W, extra="font-weight:800;letter-spacing:-.01em")}
-{kt("s2a", "Your server.", y=300, size=96, center=True, W=W, extra="font-weight:700")}
-{kt("s2b", "Your *identity.*", y=420, size=96, center=True, W=W, extra="font-weight:700")}
-<div class="blade" style="left:0"></div>
+<div class="blade b0" style="left:0"></div>
+<div class="blade bm" style="left:0"></div>
 <div class="flash full"></div>
-<div class="chip big" style="left:140px;top:1150px;opacity:0">THEME <b>{chips}</b></div>'''
+<div class="scrim-t" style="height:620px"></div>
+{kt("tA", "ONE *UI.*", y=250, size=170, center=True, W=W, extra="font-weight:800;letter-spacing:-.03em")}
+{kt("tB", "EVERY *STYLE.*", y=290, size=122, center=True, W=W, extra="font-weight:800;letter-spacing:-.02em")}
+<div class="chipwrap" style="left:0;width:{W}px;top:470px;opacity:0"><div class="chip big">THEME <b>{chips}</b></div></div>'''
 
-    copy3 = [("01", "Configure\n*in-game.*", "Every option in an in-game panel.<br>Saves live. No config files."),
-             ("02", "Installs\n*itself.*", "Tables and items are created<br>on first start."),
-             ("03", "Qbox. QBCore.\n*ESX.*", "Native support for all three.<br>Your framework is detected.")]
-    ui3 = [
-        f'{img("form_settings", 150, 720, 800, cls="b1a")}{img("toast_success", 110, 1230, 860, cls="b1b")}',
-        term_card(120, 760, 840, 560, 44),
-        fw_graphic([(140, 770, 225, 110), (393, 770, 225, 110), (646, 770, 225, 110)], (540, 1090), 42, 340, 1290, vertical=True),
-    ]
-    panels = []
-    for i, ((num, head, sub), ui) in enumerate(zip(copy3, ui3)):
-        panels.append(f'''<div class="bpanel" data-i="{i}" style="top:{i * H}px;left:0;width:{W}px;height:{H}px">
-  <div class="bui">{ui}</div>
-  <div class="btxt tt"><div class="bnum">{num}</div>{kt(f"b{i}h", head, x=0, y=46, size=100, extra="font-weight:800;line-height:1.02")}
-  <div class="bsub" style="top:274px">{sub}</div></div>
-</div>''')
-    gp = '<div class="gpwrap full"><div class="gpshade full"></div></div>' if GAMEPLAY else ""
-    sec["s3"] = f'''{gp}<div class="stage3"><div class="rail" style="height:{H * 3}px;width:{W}px">
-{chr(10).join(panels)}
-</div></div>'''
-
-    # ecosystem: core + modules cascade (2 columns)
-    cards = []
-    for i, m in enumerate(MODULES):
-        cx, cy = (140 if i % 2 == 0 else 513), 900 + (i // 2) * 118
-        cards.append(f'<div class="mcard" data-i="{i}" style="left:{cx}px;top:{cy}px;width:352px"><div class="card">{GEM_SVG}<span class="nm">{m.replace("D11 ", "")}</span><span class="badge-soon">SOON</span></div></div>')
-    hub = (540, 700)
-    def mpath(i):
-        tx, ty = (316 if i % 2 == 0 else 689), 900 + (i // 2) * 118 + 40
-        return f'<path class="mline" d="M{hub[0]} {hub[1] + 110} C{hub[0]} {hub[1] + 170} {tx} {hub[1] + 150} {tx} {ty}"/>'
-    lines = "".join(mpath(i) for i in range(6))
-    lw = 300
-    sec["s4"] = f'''<div class="stage" style="perspective:1300px"><div class="ecocam full">
-<svg class="msvg">{lines}</svg>
-<div class="core tt" style="left:{hub[0] - lw / 2}px;top:{hub[1] - lw * LOGO_AR / 2 - 20:.0f}px;width:{lw}px"><div class="halo"></div><img src="assets/img/logo.png" alt=""><div class="lbl">D11 CORE</div></div>
-{"".join(cards)}
-</div></div>
-{kt("s4b", "Better|*together.*", y=290, size=104, center=True, W=W, extra="font-weight:800;line-height:1.02")}'''
-
-    l5 = {"cx": 540, "cy": 520, "w": 380}
+    l5 = {"cx": 540, "cy": 700, "w": 470}
     lh = l5["w"] * LOGO_AR
     sec["s6"] = f'''<canvas id="fx5" class="fx"></canvas>
-<div class="floor-glow" style="left:{l5['cx'] - 340}px;top:{l5['cy'] + lh / 2 - 60:.0f}px;width:680px;height:160px;opacity:0"></div>
-<div class="cone c5" style="left:{l5['cx'] - 430}px;top:-100px;width:860px;height:{l5['cy'] + 100:.0f}px;opacity:0"></div>
+<div class="floor-glow" style="left:{l5['cx'] - 380}px;top:{l5['cy'] + lh / 2 - 70:.0f}px;width:760px;height:180px;opacity:0"></div>
+<div class="cone c5" style="left:{l5['cx'] - 470}px;top:-100px;width:940px;height:{l5['cy'] + 120:.0f}px;opacity:0"></div>
 <div class="stage" style="perspective:1400px"><div class="rig5 full">
   {facets("f5", l5["cx"], l5["cy"], l5["w"], 5)}
   {logo_block("logo5", l5["cx"], l5["cy"], l5["w"], mask=True)}
 </div></div>
-<div class="wordmark" style="left:0;width:{W}px;top:716px;font-size:54px;letter-spacing:.1em;opacity:0">D11 DEVELOPMENT</div>
-{kt("ctal", "D11 Essentials.|*Free, forever.*", y=826, size=66, center=True, W=W, extra="font-weight:800;line-height:1.08")}
-<div class="cta" style="left:{W / 2 - 360}px;top:1032px;width:720px;height:100px;font-size:31px;opacity:0"><span>D11DEVELOPMENT.COM</span><b>→</b><i class="cta-sheen"></i></div>
-<div class="fwrow" style="left:0;width:{W}px;top:1170px;font-size:22px;opacity:0">QBOX · QBCORE · ESX</div>'''
-    layout = {"eco": {"hub": hub}, "logo5": l5}
+<div class="wordmark" style="left:0;width:{W}px;top:{l5['cy'] + lh / 2 + 60:.0f}px;font-size:58px;letter-spacing:.1em;opacity:0">D11 DEVELOPMENT</div>
+<div class="cta" style="left:{W / 2 - 370}px;top:{l5['cy'] + lh / 2 + 170:.0f}px;width:740px;height:108px;font-size:32px;opacity:0"><span>D11DEVELOPMENT.COM</span><b>→</b><i class="cta-sheen"></i></div>
+<div class="fwrow" style="left:0;width:{W}px;top:{l5['cy'] + lh / 2 + 320:.0f}px;font-size:26px;opacity:0">FREE D11 ESSENTIALS · QBOX · QBCORE · ESX</div>'''
+    layout = {"logo5": l5, "panel": {"x": px, "y": py, "w": pw, "h": ph}}
     return sec, layout
 
 
@@ -411,15 +370,15 @@ def cues(o, T):
             "glints": [T["lock"] + .04, T["point"], T["reveal"] + .08, T["sub"], T["btn"] + .3] + T["pulses"],
             "braam": T["reveal"],
         }
+    M = T["morphs"]
     return {
-        "sections": [[0, 1.25, 3], [1.25, T["s3"][0] + .2, 2], [T["s3"][0] + .2, T["s4"][0] + .25, 3], [T["s4"][0] + .25, T["s6"][0], 2], [T["s6"][0], T["dur"], 0]],
-        "risers": [[T["s3"][0] + .2, .5, .3], [T["s4"][0] + .25, .5, .3], [T["reveal"], .6, .45]],
-        "hits": [[0.02, 1.0, 1]] + [[m, .5 if m < 1 else .45, 0] for m in T["morphs"]] + [[T["hookB"], .7, 0], [T["s2a"], .4, 0]] + [[b, .45, 0] for b in T["beats"]]
-                + [[T["s4"][0] + .25, .5, 0], [T["reveal"], 1.0, 1]],
-        "subs": [0.02, T["s4"][0] + .25, T["reveal"]],
-        "whoosh": [[T["whip"][0] + .2, .5, .5], [T["crane"][0] + .2, .5, .45], [T["dive"][0] + .25, .5, .5]] + [[b - .1, .45, .3] for b in T["beats"][1:]] + [[m + .25, .45, .25] for m in T["morphs"][3:]],
-        "ticks": [[T["appear0"] + i * T["step"], 1800 + i * 220, .1] for i in range(6)] + [[b + .1, 2400, .12] for b in T["beats"]] + [[T["btn"] + .1, 2200, .14]],
-        "glints": [T["reveal"] + .08, T["btn"] + .3] + T["pulses"],
+        "sections": [[0, M[0], 0], [M[0], T["close"][0], 2], [T["close"][0], T["pull"][0], 1], [T["pull"][0], T["fly"][0], 3], [T["fly"][0], T["dur"], 0]],
+        "risers": [[M[0], 1.6, .4], [T["pull"][0], .9, .35], [T["reveal"], .9, .45]],
+        "hits": [[m, .5, 0] for m in M] + [[T["pull"][0], .55, 0], [T["reveal"], 1.0, 1]],
+        "subs": [M[0], T["pull"][0], T["reveal"]],
+        "whoosh": [[T["reveal0"] + .5, .9, .35], [T["close"][0] + .3, .6, .4], [T["pull"][0] + .3, .6, .4], [T["fly"][0] + .3, .6, .5]],
+        "ticks": [[T["tA"][0] + .05, 2600, .12], [T["tB"][0] + .05, 2800, .12], [T["btn"] + .1, 2200, .14]] + [[m + .2, 2400, .08] for m in M],
+        "glints": [T["reveal0"] + .4, T["reveal"] + .08, T["btn"] + .3],
         "braam": T["reveal"],
     }
 
@@ -441,7 +400,7 @@ def build(o):
         a, b = T[k]
         clips.append(f'<div id="{k}" class="scene clip" data-start="{a:.3f}" data-duration="{b - a:.3f}" data-track-index="{2 + i % 2}">\n{sec[k]}\n</div>')
     gp = ""
-    if GAMEPLAY:
+    if GAMEPLAY and "s3" in T:
         a, b = T["s3"]
         gp = f'<video id="gp" class="clip gpvid" src="assets/media/gameplay.mp4" muted playsinline data-start="{a:.3f}" data-duration="{b - a:.3f}" data-track-index="8" data-volume="0"></video>'
     html = f'''<!doctype html>
