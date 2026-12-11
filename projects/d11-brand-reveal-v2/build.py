@@ -46,11 +46,10 @@ TIMING = {
         "s6": [30.0, 36.0], "breath": 0.25, "reveal": 31.0, "sub": 31.6, "cta": 32.15, "btn": 32.75, "fw": 33.3, "fadeOut": 35.35,
     },
     "9x16": {
-        "W": 1080, "H": 1920, "dur": 13.0, "bpm": 120,
-        "s2": [0, 10.6], "presets": ["modern", "tactical", "minimal", "classic", "modern", "tactical", "minimal", "classic"],
-        "morphs": [2.0, 3.0, 4.0, 6.0, 7.0, 8.5, 9.5], "sweeps": [0.45] * 7,
-        "reveal0": 0.25, "revealDur": 0.95, "tA": [1.2, 4.55], "close": [4.75, 5.45], "pull": [7.3, 8.0], "tB": [7.6, 9.85],
-        "fly": [10.0, 10.6], "s6": [10.1, 13.0], "reveal": 10.55, "btn": 11.15, "fw": 11.6, "fadeOut": 12.55,
+        "W": 1080, "H": 1920, "dur": 15.0, "bpm": 120,
+        "s2": [0, 11.75], "cuts": [0, 1.6, 2.6, 3.6, 4.6, 5.6, 6.9, 8.2, 10.2], "swaps": [8.7, 9.2, 9.7], "themeB": 9.2,
+        "free": 10.45, "forever": 10.85, "fwchips": 11.15,
+        "s6": [11.6, 15.0], "reveal": 12.1, "btn": 12.7, "fw": 12.95, "fadeOut": 14.7,
     },
 }
 
@@ -288,29 +287,83 @@ def build_16(T):
 
 
 # ---------------------------------------------------------------- 9:16 (independent composition)
-def build_tt(T):
-    """One strong UI moment: a single huge d11_ui panel, orbited in 3D, changing theme on the beat."""
-    W, H = T["W"], T["H"]
-    P = T["presets"]
-    sec = {}
-    pw = 780
-    ph = hfor("form_settings", pw, P)
-    px, py = (W - pw) / 2, 600
-    chips = "".join(f'<span class="cl" style="opacity:{1 if k == 0 else 0}">D11 {NAME[p]}</span>' for k, p in enumerate(P))
-    sec["s2"] = f'''{tint_plane(W, H, P, cx="50%", cy="56%")}
-<div class="halo-tt" style="left:{W / 2 - 560:.0f}px;top:{py + ph / 2 - 560:.0f}px;width:1120px;height:1120px;opacity:0"></div>
-<div class="stage" style="perspective:1500px;perspective-origin:50% 52%"><div class="rig">
-{plane("form_settings", px, py, pw, 0, P, "hero", 0)}
-</div></div>
-<div class="blade b0" style="left:0"></div>
-<div class="blade bm" style="left:0"></div>
-<div class="flash full"></div>
-<div class="scrim-t" style="height:620px"></div>
-{kt("tA", "ONE *UI.*", y=250, size=170, center=True, W=W, extra="font-weight:800;letter-spacing:-.03em")}
-{kt("tB", "EVERY *STYLE.*", y=290, size=122, center=True, W=W, extra="font-weight:800;letter-spacing:-.02em")}
-<div class="chipwrap" style="left:0;width:{W}px;top:470px;opacity:0"><div class="chip big">THEME <b>{chips}</b></div></div>'''
+SCR_DIR = os.path.join(STUDIO, "media", "d11", "screens")
+SCR = set()
 
-    l5 = {"cx": 540, "cy": 700, "w": 470}
+
+def ssrc(name, p):
+    """(disk path, asset path) of a captured screen crop (media/d11/screens) or a 4x component (ui:<name>)."""
+    if name.startswith("ui:"):
+        USED.add((p, name[3:]))
+        return os.path.join(UI4, p, name[3:] + ".png"), f"assets/ui/{p}/{name[3:]}.png"
+    SCR.add((p, name))
+    return os.path.join(SCR_DIR, p, name + ".png"), f"assets/scr/{p}/{name}.png"
+
+
+def scr(name, x, y, w, presets=("modern",), cls="", style=""):
+    iw, ih = Image.open(ssrc(name, presets[0])[0]).size
+    h = w * ih / iw
+    layers = "".join(f'<img class="sl" src="{ssrc(name, p)[1]}" alt=""{"" if k == 0 else HIDDEN}>' for k, p in enumerate(presets))
+    return f'<div class="scr {cls}" style="left:{x:.0f}px;top:{y:.0f}px;width:{w:.0f}px;height:{h:.0f}px;{style}">{layers}</div>', h
+
+
+def tint_tt(presets, cy="50%"):
+    return "".join(f'<div class="tint-tt"{"" if k == 0 else HIDDEN} style="background:radial-gradient(ellipse 80% 46% at 50% {cy},'
+                   f'{rgba(accent(p), .30)},{rgba(accent(p), .07)} 48%,transparent 74%)"></div>' for k, p in enumerate(presets))
+
+
+def build_tt(T):
+    """Fast-cut promo: the free D11 Essentials, one real d11_ui screen per beat, then theme swap, offer and CTA."""
+    W, H = T["W"], T["H"]
+    cx = W / 2
+    TX = 940  # text column 0-940, centred on x 470: inside the safe zone on the left and clear of the action rail
+    sec = {}
+
+    def C(name, w, y, presets=("modern",), cls="it"):
+        return scr(name, TX / 2 - w / 2, y, w, presets, cls)[0]
+
+    def title(id_, text, size=160, y=350):
+        return kt(id_, text, y=y, size=size, center=True, W=TX, extra="font-weight:800;letter-spacing:-.03em;line-height:.98")
+
+    P4 = PRESETS
+    chips = "".join(f'<span class="cl" style="opacity:{1 if k == 0 else 0}">D11 {NAME[p]}</span>' for k, p in enumerate(P4))
+    toasts = "".join(C("ui:" + t, 780, 560 + i * 172) for i, t in enumerate(["toast_success", "toast_info", "toast_warning", "toast_error"]))
+    cuts = [
+        # 0 hook
+        tint_tt(["modern"], "40%") + C("w_pause", 1000, 920, cls="hookbg")
+        + kt("hA", "*FREE*", y=330, size=290, center=True, W=TX, extra="font-weight:800;letter-spacing:-.04em")
+        + kt("hB", "FIVEM UI.", y=640, size=124, center=True, W=TX, extra="font-weight:800;letter-spacing:-.03em")
+        + '<div class="fwchips" id="hC" style="top:800px">QBOX <i></i> QBCORE <i></i> ESX</div>',
+        # 1 HUD
+        tint_tt(["modern"]) + title("t1", "*HUD.*", 160, 340) + C("c_speedo", 800, 560) + C("c_vitals", 860, 1130),
+        # 2 chat
+        tint_tt(["modern"]) + title("t2", "*CHAT.*", 160, 340) + C("c_chat", 980, 650),
+        # 3 notifications
+        tint_tt(["modern"]) + title("t3", "*NOTIFICATIONS.*", 80, 390) + toasts,
+        # 4 progress + prompts
+        tint_tt(["modern"]) + title("t4", "*PROGRESS*|& PROMPTS.", 108, 340)
+        + C("ui:progress", 880, 650) + C("ui:progress_seg", 880, 905) + C("ui:textui", 760, 1120),
+        # 5 ESC menu
+        tint_tt(["modern"]) + title("t5", "*ESC* MENU.", 120, 370) + C("w_pause", 1420, 560, cls="it pan"),
+        # 6 HUD editor
+        tint_tt(["modern"]) + title("t6", "*HUD* EDITOR.", 100, 350) + C("w_settings", 1000, 560, cls="it pan")
+        + '<div class="subline" style="top:468px">Every player, their own HUD.</div>',
+        # 7 one theme, everything matches
+        tint_tt(P4, "48%") + title("t7a", "ONE *THEME.*", 108, 400) + title("t7b", "EVERYTHING|*MATCHES.*", 96, 372)
+        + C("w_pause", 940, 600, P4, cls="it th") + scr("c_speedo", 30, 1090, 420, P4, "it th")[0]
+        + scr("ui:toast_success", 470, 1092, 450, P4, "it th")[0] + scr("ui:toast_warning", 470, 1190, 450, P4, "it th")[0]
+        + f'<div class="chipwrap" style="left:0;width:{TX}px;top:296px"><div class="chip big">THEME <b>{chips}</b></div></div>',
+        # 8 offer
+        tint_tt(["modern"], "45%")
+        + kt("o1", "ALL OF IT.", y=420, size=110, center=True, W=TX, extra="font-weight:800;letter-spacing:-.03em")
+        + '<div class="bigfree" id="o2" style="top:560px">FREE.</div>'
+        + kt("o3", "*FOREVER.*", y=880, size=136, center=True, W=TX, extra="font-weight:800;letter-spacing:-.03em")
+        + '<div class="fwchips" id="o4" style="top:1070px">QBOX <i></i> QBCORE <i></i> ESX</div>',
+    ]
+    sec["s2"] = ("\n".join(f'<div class="cut" id="c{i}">{c}</div>' for i, c in enumerate(cuts))
+                 + '\n<div class="eyebrow-tt">D11 ESSENTIALS <i></i> <b>FREE</b></div>\n<div class="flash full"></div>')
+
+    l5 = {"cx": 470, "cy": 620, "w": 420}
     lh = l5["w"] * LOGO_AR
     sec["s6"] = f'''<canvas id="fx5" class="fx"></canvas>
 <div class="floor-glow" style="left:{l5['cx'] - 380}px;top:{l5['cy'] + lh / 2 - 70:.0f}px;width:760px;height:180px;opacity:0"></div>
@@ -319,11 +372,10 @@ def build_tt(T):
   {facets("f5", l5["cx"], l5["cy"], l5["w"], 5)}
   {logo_block("logo5", l5["cx"], l5["cy"], l5["w"], mask=True)}
 </div></div>
-<div class="wordmark" style="left:0;width:{W}px;top:{l5['cy'] + lh / 2 + 60:.0f}px;font-size:58px;letter-spacing:.1em;opacity:0">D11 DEVELOPMENT</div>
-<div class="cta" style="left:{W / 2 - 370}px;top:{l5['cy'] + lh / 2 + 170:.0f}px;width:740px;height:108px;font-size:32px;opacity:0"><span>D11DEVELOPMENT.COM</span><b>→</b><i class="cta-sheen"></i></div>
-<div class="fwrow" style="left:0;width:{W}px;top:{l5['cy'] + lh / 2 + 320:.0f}px;font-size:26px;opacity:0">FREE D11 ESSENTIALS · QBOX · QBCORE · ESX</div>'''
-    layout = {"logo5": l5, "panel": {"x": px, "y": py, "w": pw, "h": ph}}
-    return sec, layout
+<div class="wordmark" style="left:120px;width:700px;top:{l5['cy'] + lh / 2 + 50:.0f}px;font-size:48px;letter-spacing:.08em;opacity:0">D11 DEVELOPMENT</div>
+<div class="cta" style="left:170px;top:{l5['cy'] + lh / 2 + 150:.0f}px;width:600px;height:100px;font-size:28px;opacity:0"><span>D11DEVELOPMENT.COM</span><b>→</b><i class="cta-sheen"></i></div>
+<div class="fwrow" style="left:120px;width:700px;top:{l5['cy'] + lh / 2 + 290:.0f}px;font-size:26px;opacity:0">GET <b>D11 ESSENTIALS</b> FREE</div>'''
+    return sec, {"logo5": l5}
 
 
 # ---------------------------------------------------------------- page
@@ -344,6 +396,9 @@ def copy_assets(o_dir):
     for p, c in USED:
         os.makedirs(os.path.join(a, "ui", p), exist_ok=True)
         shutil.copy2(os.path.join(UI4, p, c + ".png"), os.path.join(a, "ui", p, c + ".png"))
+    for p, n in SCR:
+        os.makedirs(os.path.join(a, "scr", p), exist_ok=True)
+        shutil.copy2(os.path.join(SCR_DIR, p, n + ".png"), os.path.join(a, "scr", p, n + ".png"))
     if GAMEPLAY:
         shutil.copy2(GAMEPLAY[0], os.path.join(a, "media", "gameplay.mp4"))
 
@@ -370,22 +425,22 @@ def cues(o, T):
             "glints": [T["lock"] + .04, T["point"], T["reveal"] + .08, T["sub"], T["btn"] + .3] + T["pulses"],
             "braam": T["reveal"],
         }
-    M = T["morphs"]
+    K, Sw = T["cuts"], T["swaps"]
     return {
-        "sections": [[0, M[0], 0], [M[0], T["close"][0], 2], [T["close"][0], T["pull"][0], 1], [T["pull"][0], T["fly"][0], 3], [T["fly"][0], T["dur"], 0]],
-        "risers": [[M[0], 1.6, .4], [T["pull"][0], .9, .35], [T["reveal"], .9, .45]],
-        "hits": [[m, .5, 0] for m in M] + [[T["pull"][0], .55, 0], [T["reveal"], 1.0, 1]],
-        "subs": [M[0], T["pull"][0], T["reveal"]],
-        "whoosh": [[T["reveal0"] + .5, .9, .35], [T["close"][0] + .3, .6, .4], [T["pull"][0] + .3, .6, .4], [T["fly"][0] + .3, .6, .5]],
-        "ticks": [[T["tA"][0] + .05, 2600, .12], [T["tB"][0] + .05, 2800, .12], [T["btn"] + .1, 2200, .14]] + [[m + .2, 2400, .08] for m in M],
-        "glints": [T["reveal0"] + .4, T["reveal"] + .08, T["btn"] + .3],
+        "sections": [[0, K[1], 2], [K[1], K[7], 3], [K[7], K[8], 2], [K[8], T["s6"][0], 1], [T["s6"][0], T["dur"], 0]],
+        "risers": [[K[1], 1.5, .4], [K[7], 1.2, .4], [T["free"], 1.3, .35], [T["reveal"], .9, .45]],
+        "hits": [[.08, 1.0, 1]] + [[k, .55, 0] for k in K[1:]] + [[w, .45, 0] for w in Sw] + [[T["free"], .9, 1], [T["reveal"], 1.0, 1]],
+        "subs": [.08, K[1], K[7], T["free"], T["reveal"]],
+        "whoosh": [[k + .1, .45, .35] for k in K[1:]] + [[T["s6"][0] + .3, .6, .45]],
+        "ticks": [[.5, 2600, .12], [.9, 2800, .12]] + [[k + .18, 2400, .1] for k in K[1:8]] + [[w + .15, 2800, .1] for w in Sw] + [[T["fwchips"], 2200, .12], [T["btn"] + .1, 2200, .14]],
+        "glints": [.12, T["free"] + .05, T["reveal"] + .08, T["btn"] + .3],
         "braam": T["reveal"],
     }
 
 
 def build(o):
-    global USED
-    USED = set()
+    global USED, SCR
+    USED, SCR = set(), set()
     T = TIMING[o]
     W, H, dur = T["W"], T["H"], T["dur"]
     sec, layout = (build_16 if o == "16x9" else build_tt)(T)
