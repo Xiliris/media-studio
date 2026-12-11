@@ -4,7 +4,7 @@
   "clips": [
     {
       "file": "media/godzilla/loading_bg/bg.mp4",
-      "source": "C:\\Users\\User\\Desktop\\godzilla-infrastructure\\gdz-server-ai\\[custom]\\[godzilla_general]\\godzilla_loadingscreen\\videos\\bg.mp4",
+      "source": "gdz-server-ai\\[custom]\\[godzilla_general]\\godzilla_loadingscreen\\videos\\bg.mp4",
       "duration": 116.28,
       "cuts": [
         4.5,
@@ -100,7 +100,7 @@
           "score": 0.26
         }
       ],
-      "sheet": "C:\\Users\\User\\Desktop\\Projekti\\media-studio\\media\\godzilla\\loading_bg\\sheets\\bg.png"
+      "sheet": "media\\godzilla\\loading_bg\\sheets\\bg.png"
     }
   ],
   "screenshots": []

@@ -8,9 +8,9 @@ __pycache__/
 # outputs (delivered outside git)
 renders/
 qc/
-.hyperframes/cache/
-.hyperframes/artifacts/
-.hyperframes/video-state.json
+**/.hyperframes/cache/
+**/.hyperframes/artifacts/
+**/.hyperframes/video-state.json
 *.log
 *.err
 check*.json
@@ -21,3 +21,4 @@ check*.json
 
 # test projects stay local
 projects/test-*/
+media/vo/test_*

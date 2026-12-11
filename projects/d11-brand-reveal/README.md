@@ -11,7 +11,7 @@
 ## Edit and rebuild
 
 ```
-cd C:\Users\User\Desktop\Projekti\media-studio
+cd media-studio
 .venv\Scripts\python projects\d11-brand-reveal\build.py          # both cuts: assets, index.html, score.wav, studio.json
 .venv\Scripts\python projects\d11-brand-reveal\render.py --draft # quick 1080p30 + QC
 .venv\Scripts\python projects\d11-brand-reveal\render.py         # final 1440p60 + vertical, loudness, QC
