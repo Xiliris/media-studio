@@ -23,3 +23,4 @@ check*.json
 projects/test-*/
 media/vo/test_*
 **/.hyperframes/history-id
+**/.hyperframes/render-outputs.json
