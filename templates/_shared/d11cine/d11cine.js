@@ -313,12 +313,12 @@
      from the plane's real on-screen box (works for planes rotated in 3D). `onStep(k, bx, active)` lets
      labels/values switch when the blade passes them. Call render(t) from hf-seek AFTER transforms are set.
      local: true sweeps the blade across the (single) plane's own box instead of x0..x1. */
-  function morph({ planes, times, sweep = 0.7, x0 = 0, x1 = 1920, blade, local = false, pad = 24, onStep }) {
+  function morph({ planes, times, sweep = 0.7, sweeps = null, x0 = 0, x1 = 1920, blade, local = false, pad = 24, onStep }) {
     const P = planes.map((el) => ({ el, layers: [...el.querySelectorAll(".layer")], sheen: el.querySelector(".sheen") }));
     return {
       render(t) {
         let k = -1, u = 1;
-        for (let i = 0; i < times.length; i++) if (t >= times[i]) { k = i; u = clamp((t - times[i]) / sweep); }
+        for (let i = 0; i < times.length; i++) if (t >= times[i]) { k = i; u = clamp((t - times[i]) / (sweeps ? sweeps[i] : sweep)); }
         const active = k >= 0 && u < 1;
         const e = ease.inOut3(u);
         let a = x0, b = x1;

@@ -65,11 +65,12 @@ def main():
     ap.add_argument("--src", default=str(DEFAULT_SRC))
     ap.add_argument("--presets", default="")
     ap.add_argument("--scale", type=float, default=2.0)
+    ap.add_argument("--out", default="media/d11/ui", help="output folder, relative to the studio root")
     a = ap.parse_args()
     src = pathlib.Path(a.src)
     index = json.loads((src / "themes/index.json").read_text(encoding="utf-8"))
     presets = [x for x in a.presets.split(",") if x] or index["presets"]
-    out_root = ROOT / "media/d11/ui"
+    out_root = ROOT / a.out
     (out_root / "presets").mkdir(parents=True, exist_ok=True)
     for preset in presets:  # token snapshot for builds on machines without the d11_ui source
         shutil.copy2(src / f"themes/presets/{preset}.json", out_root / "presets" / f"{preset}.json")

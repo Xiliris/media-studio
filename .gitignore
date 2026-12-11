@@ -22,3 +22,4 @@ check*.json
 # test projects stay local
 projects/test-*/
 media/vo/test_*
+**/.hyperframes/history-id
