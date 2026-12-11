@@ -1,0 +1,131 @@
+{
+  "id": "godzilla",
+  "name": "Godzilla Roleplay",
+  "tagline": "Balkan FiveM roleplay",
+  "url": "www.godzilla-roleplay.com",
+  "discord": "godzilla-roleplay.com/discord",
+  "discord_invite": "discord.gg/8ECT58NQm9",
+  "frameworks": [],
+  "voice": {
+    "tone": "bold, cinematic, street; Bosnian/Serbian/Croatian (latin) by default, English for international ads; never promise features that are not live",
+    "language": "bs",
+    "tts_kokoro": "am_onyx",
+    "tts_edge": "bs-BA-GoranNeural",
+    "tts_edge_rate": "-2%",
+    "tts_edge_pitch": "-8Hz"
+  },
+  "colors": {
+    "bg": "#030303",
+    "bg2": "#0a0a0a",
+    "card": "#0d0d0f",
+    "card2": "#141418",
+    "line": "#26262c",
+    "line2": "#34343c",
+    "text": "#f2f2f4",
+    "muted": "#c9c9cf",
+    "dim": "#9a9aa2",
+    "accent": "#e5202b",
+    "accent2": "#ff3b2f",
+    "silver": "#d9dbe0",
+    "ok": "#34d399",
+    "warn": "#ffaa00",
+    "bad": "#ef4444"
+  },
+  "palette_for_qc": [
+    "#030303",
+    "#0a0a0a",
+    "#0d0d0f",
+    "#26262c",
+    "#e5202b",
+    "#ff3b2f",
+    "#f2f2f4",
+    "#c9c9cf",
+    "#d9dbe0"
+  ],
+  "typography": {
+    "display": {
+      "family": "Oswald",
+      "weights": [
+        600,
+        700
+      ],
+      "case": "UPPERCASE always for titles and kickers",
+      "tracking": "0.02em titles, 0.24em kickers"
+    },
+    "body": {
+      "family": "Barlow",
+      "weights": [
+        400,
+        600
+      ]
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "weights": [
+        500
+      ],
+      "use": "rarely: HUD readouts, timestamps"
+    },
+    "min_size_1080": {
+      "body": 36,
+      "caption": 44,
+      "title": 110
+    }
+  },
+  "logo": {
+    "primary": "logo/godzilla_logo_3d.png",
+    "flat": "logo/godzilla_logo_flat2d.png",
+    "rules": "3D logo for video, loading screens and UI; flat 2D only for flat graphics and small Discord formats; never on a red background; keep a dark halo behind it"
+  },
+  "motion": {
+    "personality": "heavy, cinematic, impactful; weight before speed",
+    "ease_in": "power4.out",
+    "ease_out": "power3.in",
+    "ease_css": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "enter_duration": 0.45,
+    "exit_duration": 0.25,
+    "stagger": 0.06,
+    "min_hold_text": 1.4,
+    "signature_moves": [
+      "slam-in title with camera shake",
+      "red flash cut",
+      "letterbox bars",
+      "smoke/ember glow behind logo",
+      "metal glint across logo"
+    ],
+    "transition": "slam",
+    "avoid": [
+      "pastel colours",
+      "cute easing",
+      "corporate stock look",
+      "copyrighted music",
+      "real people's faces without consent"
+    ]
+  },
+  "sound": {
+    "bpm": 90,
+    "key": "D minor",
+    "progression": [
+      "Dm",
+      "Bb",
+      "Gm",
+      "A"
+    ],
+    "character": "low taiko-like hits, braam, sub drops, metallic risers, tension strings pad, dark trap hats on build",
+    "kit": "sound/",
+    "loudness_lufs": -14,
+    "true_peak_db": -1
+  },
+  "layout": {
+    "safe_action": 0.9,
+    "safe_title": 0.8,
+    "vertical_safe_box_1080x1920": {
+      "top": 288,
+      "bottom": 1248,
+      "left": 120,
+      "right": 888,
+      "right_below_y840": 780
+    },
+    "note": "intersection of TikTok, YouTube Shorts and Instagram Reels UI (HyperFrames safe-area table)"
+  }
+}

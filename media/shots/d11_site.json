@@ -1,0 +1,34 @@
+{
+  "url": "https://www.d11development.com",
+  "out": "media/d11/d11_site_walk.mp4",
+  "width": 1920,
+  "height": 1080,
+  "scale": 1,
+  "dark": true,
+  "steps": [
+    {
+      "wait": 5.5
+    },
+    {
+      "screenshot": "media/d11/d11_site_hero.png"
+    },
+    {
+      "scroll": 1000,
+      "duration": 3.0
+    },
+    {
+      "wait": 1.0
+    },
+    {
+      "screenshot": "media/d11/d11_site_section2.png"
+    },
+    {
+      "scroll": 1000,
+      "duration": 3.0
+    },
+    {
+      "wait": 1.2
+    }
+  ],
+  "trim_start": 6.0
+}

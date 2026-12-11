@@ -1,0 +1,52 @@
+{
+  "description": "YouTube Short (vertical, <=30 s): hook, footage, key points, CTA",
+  "brand": "d11",
+  "formats": [
+    "vertical"
+  ],
+  "vars": {
+    "hook1": "This changes",
+    "hook2": "how police RP feels.",
+    "title": "Police Job",
+    "p1": "Live dispatch",
+    "p2": "Real evidence",
+    "p3": "Fair jail",
+    "cta": "Link in description"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "beats": 5,
+      "lines": [
+        "{hook1}",
+        "{hook2}"
+      ]
+    },
+    {
+      "type": "footage",
+      "beats": 8,
+      "slot": "clip1",
+      "title": "{title}",
+      "letterbox": false
+    },
+    {
+      "type": "split",
+      "beats": 8,
+      "slot": "ui1",
+      "title": "{title}",
+      "bullets": [
+        "{p1}",
+        "{p2}",
+        "{p3}"
+      ]
+    },
+    {
+      "type": "cta",
+      "beats": 6,
+      "title": "{cta}",
+      "links": [
+        "{url}"
+      ]
+    }
+  ]
+}

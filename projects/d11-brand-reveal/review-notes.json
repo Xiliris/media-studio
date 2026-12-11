@@ -1,0 +1,35 @@
+[
+  {
+    "id": "aab11b70",
+    "o": "16x9",
+    "t": 7.263,
+    "t2": null,
+    "text": "Nije crta u syncu",
+    "author": "user",
+    "status": "done",
+    "reply": "Popravljeno. Promjena teme se sada računa svaki kadar iz stvarne pozicije crte na ekranu (i 3D nagiba panela): ivica nove teme je uvijek tačno ispod crte, a natpis THEME se mijenja kad crta pređe preko njega. Isto važi za 9:16.",
+    "created": "2026-12-11T07:48:03"
+  },
+  {
+    "id": "23e227a4",
+    "o": "16x9",
+    "t": 24.525,
+    "t2": null,
+    "text": "Nije u syncu",
+    "author": "user",
+    "status": "done",
+    "reply": "Popravljeno. Panel ima svoju crtu i ivica teme ide tačno s njom; vrijednosti tokena desno se mijenjaju dok crta prelazi sredinu panela. Usput: paneli više ne ulaze dok arhitektura još nestaje (ulaz 24,1 s), teme 24,4 / 24,85 / 25,3 s.",
+    "created": "2026-12-11T07:48:42"
+  },
+  {
+    "id": "a2dc4558",
+    "o": "16x9",
+    "t": 28.549,
+    "t2": null,
+    "text": "Tu moze bolji prijelaz zvuka",
+    "author": "user",
+    "status": "done",
+    "reply": "Popravljeno. Prije je na 28,0 s sva muzika nestajala u 10 ms, riser nije imao gdje sletjeti, a onda je bilo pola sekunde mrtve tišine. Sada: kad crta stigne na mjesto, riser sleti u meki niski udarac sa sub dropom; drone, padovi i zrak polako izblijede (~0,5 s) i tiho drže pauzu; riser za logo kreće odmah od 28,05 s i raste do velikog udarca na 30,5 s. Isto i u 9:16.",
+    "created": "2026-12-11T07:54:45"
+  }
+]

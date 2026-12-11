@@ -1,0 +1,97 @@
+{
+  "description": "Full product showcase (~30 s): logo, product title, real UI, features, frameworks, CTA",
+  "brand": "d11",
+  "formats": [
+    "1080p",
+    "vertical"
+  ],
+  "vars": {
+    "product": "Radial",
+    "kicker": "D11 Essentials",
+    "pitch": "One radial menu that every system plugs its actions into.",
+    "f1": "In-game config",
+    "f1t": "Change every option from inside the game",
+    "f2": "Connected systems",
+    "f2t": "Works with every D11 resource out of the box",
+    "f3": "Dependencies included",
+    "f3t": "Every D11 dependency comes free",
+    "price_cta": "Available now"
+  },
+  "scenes": [
+    {
+      "type": "logo",
+      "beats": 6,
+      "wordmark": "D11 Development",
+      "tagline": "{kicker}"
+    },
+    {
+      "type": "title",
+      "beats": 8,
+      "kicker": "{kicker}",
+      "title": "{product}",
+      "sub": "{pitch}"
+    },
+    {
+      "type": "split",
+      "beats": 10,
+      "slot": "ui1",
+      "kicker": "In game",
+      "title": "Built for live servers",
+      "bullets": [
+        "{f1t}",
+        "{f2t}",
+        "{f3t}"
+      ],
+      "label": "{product}"
+    },
+    {
+      "type": "features",
+      "beats": 12,
+      "kicker": "Features",
+      "title": "Everything in one resource",
+      "items": [
+        {
+          "icon": "01",
+          "title": "{f1}",
+          "text": "{f1t}"
+        },
+        {
+          "icon": "02",
+          "title": "{f2}",
+          "text": "{f2t}"
+        },
+        {
+          "icon": "03",
+          "title": "{f3}",
+          "text": "{f3t}"
+        }
+      ]
+    },
+    {
+      "type": "media",
+      "beats": 10,
+      "slot": "ui2",
+      "frame": "browser",
+      "kicker": "Configuration",
+      "title": "Configure it in-game"
+    },
+    {
+      "type": "chips",
+      "beats": 8,
+      "kicker": "Compatible",
+      "title": "Works with your framework",
+      "chips": [
+        "QBOX",
+        "QBCORE",
+        "ESX"
+      ]
+    },
+    {
+      "type": "cta",
+      "beats": 8,
+      "title": "{product}",
+      "sub": "{price_cta}",
+      "button": "Get it on {url}"
+    }
+  ]
+}

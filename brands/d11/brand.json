@@ -1,0 +1,136 @@
+{
+  "id": "d11",
+  "name": "D11 Development",
+  "tagline": "Premium FiveM scripts",
+  "url": "www.d11development.com",
+  "discord": "discord.gg/d11development",
+  "frameworks": [
+    "QBOX",
+    "QBCORE",
+    "ESX"
+  ],
+  "voice": {
+    "tone": "confident, precise, technical; short sentences; no hype words, no invented numbers",
+    "language": "en",
+    "tts_kokoro": "am_michael",
+    "tts_edge": "en-US-AndrewMultilingualNeural",
+    "tts_edge_rate": "-4%",
+    "tts_edge_pitch": "-6Hz"
+  },
+  "colors": {
+    "bg": "#04070d",
+    "bg2": "#080d18",
+    "card": "#0b1220",
+    "card2": "#0f1829",
+    "line": "#1b2840",
+    "line2": "#263854",
+    "text": "#eaf0f8",
+    "muted": "#aab6c8",
+    "dim": "#808da3",
+    "accent": "#1e9bff",
+    "accent2": "#4fd1ff",
+    "silver": "#cfd8e3",
+    "ok": "#34d399",
+    "warn": "#fbbf24",
+    "bad": "#f87171"
+  },
+  "palette_for_qc": [
+    "#04070d",
+    "#080d18",
+    "#0b1220",
+    "#1b2840",
+    "#1e9bff",
+    "#4fd1ff",
+    "#eaf0f8",
+    "#aab6c8",
+    "#cfd8e3"
+  ],
+  "typography": {
+    "display": {
+      "family": "Sora",
+      "weights": [
+        600,
+        800
+      ],
+      "case": "uppercase for kickers and short titles, sentence case for long titles",
+      "tracking": "-0.01em titles, 0.18em kickers"
+    },
+    "body": {
+      "family": "Inter",
+      "weights": [
+        400,
+        500,
+        700
+      ]
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "weights": [
+        500
+      ],
+      "use": "commands, file names, config keys, version tags"
+    },
+    "min_size_1080": {
+      "body": 34,
+      "caption": 40,
+      "title": 88
+    }
+  },
+  "logo": {
+    "primary": "logo/d11_logo.png",
+    "small": "logo/d11_logo_small.png",
+    "clearspace": "0.25 x logo height",
+    "rules": "never recolour, never stretch, never place on light or busy backgrounds without a dark plate"
+  },
+  "motion": {
+    "personality": "precise, engineered, calm confidence",
+    "ease_in": "power3.out",
+    "ease_out": "power2.in",
+    "ease_css": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+    "enter_duration": 0.7,
+    "exit_duration": 0.35,
+    "stagger": 0.08,
+    "min_hold_text": 1.6,
+    "signature_moves": [
+      "scan-line wipe",
+      "grid draw-on",
+      "ring draw with comet",
+      "logo impact with shockwave and glint",
+      "letter-by-letter wordmark"
+    ],
+    "transition": "scan",
+    "avoid": [
+      "bouncy springs",
+      "rainbow gradients",
+      "glitch overload",
+      "snow or seasonal motifs",
+      "GTA footage in brand pieces"
+    ]
+  },
+  "sound": {
+    "bpm": 100,
+    "key": "A minor",
+    "progression": [
+      "Am",
+      "F",
+      "C",
+      "G"
+    ],
+    "character": "clean synth pads, soft arpeggio, sub pulse, airy whooshes, glassy UI ticks, one deep impact on the logo",
+    "kit": "sound/",
+    "loudness_lufs": -14,
+    "true_peak_db": -1
+  },
+  "layout": {
+    "safe_action": 0.9,
+    "safe_title": 0.8,
+    "vertical_safe_box_1080x1920": {
+      "top": 288,
+      "bottom": 1248,
+      "left": 120,
+      "right": 888,
+      "right_below_y840": 780
+    },
+    "note": "intersection of TikTok, YouTube Shorts and Instagram Reels UI (HyperFrames safe-area table)"
+  }
+}

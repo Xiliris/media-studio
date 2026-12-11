@@ -1,0 +1,18 @@
+{
+  "description": "Brand intro sting (~6 s) for the start of every D11 video",
+  "brand": "d11",
+  "formats": [
+    "1080p",
+    "vertical"
+  ],
+  "vars": {},
+  "scenes": [
+    {
+      "type": "logo",
+      "beats": 10,
+      "wordmark": "D11 Development",
+      "tagline": "FiveM scripts  ·  QBOX  ·  QBCORE  ·  ESX",
+      "big": true
+    }
+  ]
+}

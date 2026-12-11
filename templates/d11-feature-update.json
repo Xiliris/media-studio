@@ -1,0 +1,72 @@
+{
+  "description": "Feature update / changelog (~25 s)",
+  "brand": "d11",
+  "formats": [
+    "1080p",
+    "vertical"
+  ],
+  "vars": {
+    "product": "Police Job",
+    "version": "v1.2.0",
+    "n1": "Evidence lockers per station",
+    "n2": "Dispatch heat map",
+    "i1": "Faster MDT search",
+    "x1": "Cuffed players no longer desync"
+  },
+  "scenes": [
+    {
+      "type": "title",
+      "beats": 8,
+      "kicker": "Update",
+      "title": "{product} {version}",
+      "size": "md"
+    },
+    {
+      "type": "changelog",
+      "beats": 14,
+      "kicker": "What changed",
+      "title": "Changelog",
+      "version": "{version}",
+      "items": [
+        {
+          "tag": "new",
+          "text": "{n1}"
+        },
+        {
+          "tag": "new",
+          "text": "{n2}"
+        },
+        {
+          "tag": "improved",
+          "text": "{i1}"
+        },
+        {
+          "tag": "fixed",
+          "text": "{x1}"
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "beats": 10,
+      "slot": "ui1",
+      "kicker": "Highlight",
+      "title": "{n1}",
+      "bullets": [
+        "{n2}",
+        "{i1}"
+      ],
+      "reverse": true
+    },
+    {
+      "type": "cta",
+      "beats": 8,
+      "title": "Update now",
+      "sub": "Free for every {product} owner.",
+      "links": [
+        "{url}",
+        "{discord}"
+      ]
+    }
+  ]
+}

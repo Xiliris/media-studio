@@ -1,0 +1,36 @@
+{
+  "slug": "d11-brand-reveal",
+  "orientation": "16x9",
+  "duration": 35.0,
+  "bpm": 120,
+  "brand": "d11",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "logo"
+    },
+    {
+      "id": "s2",
+      "type": "media"
+    },
+    {
+      "id": "s3",
+      "type": "features"
+    },
+    {
+      "id": "s4",
+      "type": "features"
+    },
+    {
+      "id": "s5",
+      "type": "cta"
+    }
+  ],
+  "cuts": [
+    5,
+    12,
+    20,
+    28
+  ],
+  "warnings": []
+}

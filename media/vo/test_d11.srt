@@ -1,0 +1,12 @@
+1
+00:00:00,000 --> 00:00:00,860
+Install once,
+
+2
+00:00:01,360 --> 00:00:03,060
+configure everything in game,
+
+3
+00:00:03,500 --> 00:00:05,720
+D11 Radial is available now.
+

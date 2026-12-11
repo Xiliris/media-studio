@@ -1,0 +1,70 @@
+{
+  "description": "Server update showcase (~30 s): what is new, gameplay proof, join",
+  "brand": "godzilla",
+  "formats": [
+    "1080p",
+    "vertical"
+  ],
+  "vars": {
+    "update": "Update",
+    "date": "12.12.",
+    "n1": "Nova skrovišta za ekipe",
+    "n2": "Zimska sezona i snijeg",
+    "i1": "Brzi ulazak na server",
+    "x1": "Popravljeni sefovi u kućama"
+  },
+  "scenes": [
+    {
+      "type": "logo",
+      "beats": 6,
+      "wordmark": "Godzilla Roleplay"
+    },
+    {
+      "type": "title",
+      "beats": 6,
+      "kicker": "{date}",
+      "title": "{update}",
+      "size": "xl"
+    },
+    {
+      "type": "changelog",
+      "beats": 12,
+      "kicker": "Šta je novo",
+      "title": "Promjene",
+      "items": [
+        {
+          "tag": "new",
+          "text": "{n1}"
+        },
+        {
+          "tag": "new",
+          "text": "{n2}"
+        },
+        {
+          "tag": "improved",
+          "text": "{i1}"
+        },
+        {
+          "tag": "fixed",
+          "text": "{x1}"
+        }
+      ]
+    },
+    {
+      "type": "footage",
+      "beats": 9,
+      "slot": "clip1",
+      "title": "{n1}",
+      "letterbox": false
+    },
+    {
+      "type": "cta",
+      "beats": 6,
+      "title": "Vidimo se u gradu",
+      "links": [
+        "{url}",
+        "{discord}"
+      ]
+    }
+  ]
+}

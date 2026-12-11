@@ -1,0 +1,69 @@
+{
+  "description": "Server trailer (~40 s): gameplay footage with letterbox, slam titles, logo, join CTA",
+  "brand": "godzilla",
+  "formats": [
+    "1080p",
+    "vertical"
+  ],
+  "vars": {
+    "hook1": "Jedan grad.",
+    "hook2": "Tvoja priča.",
+    "t1": "Policija",
+    "t2": "Kriminal",
+    "t3": "Biznisi",
+    "season": "Nova sezona",
+    "join": "Uđi na server"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "beats": 6,
+      "lines": [
+        "{hook1}",
+        "{hook2}"
+      ]
+    },
+    {
+      "type": "footage",
+      "beats": 8,
+      "slot": "clip1",
+      "title": "{t1}",
+      "letterbox": true
+    },
+    {
+      "type": "footage",
+      "beats": 8,
+      "slot": "clip2",
+      "title": "{t2}",
+      "letterbox": true
+    },
+    {
+      "type": "footage",
+      "beats": 8,
+      "slot": "clip3",
+      "title": "{t3}",
+      "letterbox": true
+    },
+    {
+      "type": "title",
+      "beats": 6,
+      "kicker": "Godzilla Roleplay",
+      "title": "{season}",
+      "size": "xl"
+    },
+    {
+      "type": "logo",
+      "beats": 8,
+      "wordmark": "Godzilla Roleplay"
+    },
+    {
+      "type": "cta",
+      "beats": 6,
+      "title": "{join}",
+      "links": [
+        "{url}",
+        "{discord}"
+      ]
+    }
+  ]
+}

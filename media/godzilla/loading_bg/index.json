@@ -1,0 +1,107 @@
+{
+  "brand": "godzilla",
+  "name": "loading_bg",
+  "clips": [
+    {
+      "file": "media/godzilla/loading_bg/bg.mp4",
+      "source": "C:\\Users\\User\\Desktop\\godzilla-infrastructure\\gdz-server-ai\\[custom]\\[godzilla_general]\\godzilla_loadingscreen\\videos\\bg.mp4",
+      "duration": 116.28,
+      "cuts": [
+        4.5,
+        8.92,
+        13.28,
+        17.12,
+        17.55,
+        17.58,
+        17.62,
+        17.65,
+        21.32,
+        22.02,
+        24.75,
+        25.2,
+        25.23,
+        25.27,
+        25.3,
+        25.33,
+        26.37,
+        28.53,
+        31.9,
+        35.2,
+        39.47,
+        41.72,
+        43.88,
+        45.52,
+        48.25,
+        50.92,
+        52.52,
+        53.92,
+        54.45,
+        56.68,
+        60.33,
+        62.77,
+        62.8,
+        62.9,
+        65.37,
+        68.17,
+        68.2,
+        71.33,
+        72.7,
+        75.58,
+        77.05,
+        79.18,
+        81.52,
+        85.75,
+        87.85,
+        89.98,
+        93.93,
+        94.47,
+        96.77,
+        103.13,
+        107.5,
+        109.65,
+        110.08,
+        110.12,
+        110.15,
+        110.18,
+        110.22,
+        110.32,
+        110.95,
+        110.98
+      ],
+      "highlights": [
+        {
+          "start": 39.6,
+          "end": 45.1,
+          "score": 0.97
+        },
+        {
+          "start": 45.6,
+          "end": 51.1,
+          "score": 0.7
+        },
+        {
+          "start": 88.0,
+          "end": 93.5,
+          "score": 0.64
+        },
+        {
+          "start": 95.0,
+          "end": 100.5,
+          "score": 0.62
+        },
+        {
+          "start": 110.8,
+          "end": 116.3,
+          "score": 0.41
+        },
+        {
+          "start": 13.4,
+          "end": 18.9,
+          "score": 0.26
+        }
+      ],
+      "sheet": "C:\\Users\\User\\Desktop\\Projekti\\media-studio\\media\\godzilla\\loading_bg\\sheets\\bg.png"
+    }
+  ],
+  "screenshots": []
+}

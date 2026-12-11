@@ -1,0 +1,23 @@
+{
+  "format": "d11-ui-preset",
+  "schema": 1,
+  "id": "classic",
+  "label": "D11 Classic",
+  "description": "Traditional and calm: serif headings, double borders, cream text and a green accent, gentle motion.",
+  "tokens": {
+    "color.primary": "#4caf7a", "color.secondary": "#c8b98a", "color.accent": "#4caf7a", "color.success": "#6cc28a",
+    "color.warning": "#d9b45a", "color.danger": "#d4574e", "color.info": "#7ea6c9", "color.bg": "#0d0f12",
+    "color.surface": "#171a1f", "color.surface2": "#20242b", "color.text": "#f1ead8", "color.muted": "#aaa38f",
+    "color.border": "#4a4f5a", "color.health": "#d4574e", "color.armor": "#7ea6c9", "color.hunger": "#d9a05a",
+    "color.thirst": "#6fb3c4", "color.stamina": "#6cc28a", "color.stress": "#a98bc9", "font.heading": "Georgia",
+    "font.body": "Segoe UI", "font.mono": "Consolas", "font.weightHeading": 700, "font.weightBody": 400,
+    "font.size": 16, "font.tracking": 0.01, "font.caseHeading": "none", "radius.sm": 3,
+    "radius.md": 5, "radius.lg": 8, "border.width": 3, "border.style": "double",
+    "shape.panel": "rounded", "shape.button": "sharp", "shadow.level": 2, "glow.strength": 0,
+    "blur.amount": 4, "opacity.panel": 0.97, "space.unit": 4, "space.density": "normal",
+    "size.component": 1.08, "icon.style": "solid", "icon.stroke": 1.75, "motion.duration": 220,
+    "motion.easing": "smooth", "motion.intensity": 0.6, "motion.reduced": false, "sound.enabled": true,
+    "sound.volume": 0.4, "sound.pack": "soft", "layout.nav": "sidebar", "layout.toast": "top-right",
+    "effects.level": "reduced", "season.effects": true
+  }
+}

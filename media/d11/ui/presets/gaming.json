@@ -1,0 +1,23 @@
+{
+  "format": "d11-ui-preset",
+  "schema": 1,
+  "id": "gaming",
+  "label": "D11 Gaming",
+  "description": "Loud and energetic: neon colours, skewed panels, pill buttons, strong glow, springy motion and arcade sounds.",
+  "tokens": {
+    "color.primary": "#22e1ff", "color.secondary": "#8b5cff", "color.accent": "#ff2bd6", "color.success": "#2bff88",
+    "color.warning": "#ffd23f", "color.danger": "#ff3b5c", "color.info": "#22e1ff", "color.bg": "#07040f",
+    "color.surface": "#110a1f", "color.surface2": "#1a1030", "color.text": "#f3eaff", "color.muted": "#a996cc",
+    "color.border": "#3a2566", "color.health": "#ff3b5c", "color.armor": "#22e1ff", "color.hunger": "#ff9f1c",
+    "color.thirst": "#3df2ff", "color.stamina": "#2bff88", "color.stress": "#c86bff", "font.heading": "D11 Oswald",
+    "font.body": "D11 Barlow", "font.mono": "Consolas", "font.weightHeading": 700, "font.weightBody": 500,
+    "font.size": 16, "font.tracking": 0.08, "font.caseHeading": "uppercase", "radius.sm": 6,
+    "radius.md": 10, "radius.lg": 14, "border.width": 2, "border.style": "solid",
+    "shape.panel": "skew", "shape.button": "pill", "shadow.level": 3, "glow.strength": 0.8,
+    "blur.amount": 14, "opacity.panel": 0.9, "space.unit": 4, "space.density": "normal",
+    "size.component": 1.05, "icon.style": "duotone", "icon.stroke": 2, "motion.duration": 260,
+    "motion.easing": "spring", "motion.intensity": 1.4, "motion.reduced": false, "sound.enabled": true,
+    "sound.volume": 0.55, "sound.pack": "arcade", "layout.nav": "tabs", "layout.toast": "top-right",
+    "effects.level": "full", "season.effects": true
+  }
+}

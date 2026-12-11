@@ -1,0 +1,52 @@
+/* D11 Development brand layer. Paths are project-relative: studio.py copies this kit to assets/brand/. */
+@font-face { font-family: "Sora"; font-weight: 400; src: url("assets/brand/fonts/sora-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Sora"; font-weight: 600; src: url("assets/brand/fonts/sora-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Sora"; font-weight: 800; src: url("assets/brand/fonts/sora-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter Brand"; font-weight: 400; src: url("assets/brand/fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter Brand"; font-weight: 400; src: url("assets/brand/fonts/inter-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+@font-face { font-family: "Inter Brand"; font-weight: 500; src: url("assets/brand/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter Brand"; font-weight: 500; src: url("assets/brand/fonts/inter-latin-ext-500-normal.woff2") format("woff2"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+@font-face { font-family: "Inter Brand"; font-weight: 700; src: url("assets/brand/fonts/inter-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter Brand"; font-weight: 700; src: url("assets/brand/fonts/inter-latin-ext-700-normal.woff2") format("woff2"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+@font-face { font-family: "JetBrains Mono Brand"; font-weight: 500; src: url("assets/brand/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+
+:root {
+  --bg: #04070d; --bg2: #080d18; --card: #0b1220; --card2: #0f1829;
+  --line: #1b2840; --line2: #263854;
+  --text: #eaf0f8; --muted: #aab6c8; --dim: #808da3;
+  --accent: #1e9bff; --accent2: #4fd1ff; --silver: #cfd8e3;
+  --ok: #34d399; --warn: #fbbf24; --bad: #f87171;
+  --font-display: "Sora", "Inter Brand", sans-serif;
+  --font-body: "Inter Brand", sans-serif;
+  --font-mono: "JetBrains Mono Brand", monospace;
+  --title-weight: 800; --title-case: none; --title-track: -0.01em;
+  --kicker-track: 0.18em;
+  --radius: calc(var(--u) * 18);
+  --glow: 0 0 calc(var(--u) * 40) rgba(30, 155, 255, 0.35);
+}
+
+/* Background: deep navy, engineered grid, two slow light pools. */
+.bg-base { background: radial-gradient(120% 90% at 50% 40%, #0a1424 0%, var(--bg) 62%); }
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(79, 209, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79, 209, 255, 0.07) 1px, transparent 1px);
+  background-size: calc(var(--u) * 72) calc(var(--u) * 72);
+  -webkit-mask-image: radial-gradient(75% 70% at 50% 45%, #000 30%, transparent 100%);
+          mask-image: radial-gradient(75% 70% at 50% 45%, #000 30%, transparent 100%);
+}
+.bg-pool-a { background: radial-gradient(closest-side, rgba(30, 155, 255, 0.28), transparent); }
+.bg-pool-b { background: radial-gradient(closest-side, rgba(79, 209, 255, 0.16), transparent); }
+
+/* Transition: a bright scan bar with a soft trail. */
+.tr-bar { background: linear-gradient(90deg, transparent, rgba(79, 209, 255, 0.0) 10%, var(--accent2) 48%, #fff 50%, var(--accent2) 52%, transparent 90%); box-shadow: 0 0 calc(var(--u) * 60) var(--accent); }
+.tr-veil { background: linear-gradient(90deg, var(--bg) 0%, var(--bg) 40%, transparent 100%); }
+
+.accent-text { color: var(--accent); }
+.chip { border: 1px solid var(--line2); background: rgba(11, 18, 32, 0.8); color: var(--muted); }
+.card { background: linear-gradient(180deg, var(--card2), var(--card)); border: 1px solid var(--line); box-shadow: 0 calc(var(--u) * 30) calc(var(--u) * 80) rgba(0, 0, 0, 0.45); }
+.card .card-ico { color: var(--accent2); background: rgba(30, 155, 255, 0.12); border: 1px solid rgba(79, 209, 255, 0.25); }
+.btn { background: linear-gradient(180deg, #1f8fff, #0a5fb8); color: #fff; box-shadow: var(--glow); }
+.logo-halo { background: radial-gradient(closest-side, rgba(30, 155, 255, 0.45), transparent 70%); }
+.ring { border: calc(var(--u) * 3) solid var(--accent2); box-shadow: 0 0 calc(var(--u) * 30) var(--accent); }
+.flash { background: radial-gradient(closest-side, rgba(255, 255, 255, 0.9), rgba(79, 209, 255, 0.35) 40%, transparent 70%); }

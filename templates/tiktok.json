@@ -1,0 +1,42 @@
+{
+  "description": "TikTok (vertical, ~15 s): instant hook, one proof shot, one line, CTA. Everything above the UI zone.",
+  "brand": "godzilla",
+  "formats": [
+    "vertical"
+  ],
+  "vars": {
+    "hook1": "POV:",
+    "hook2": "prvi dan u gradu",
+    "line": "Uđi. Izgradi ime.",
+    "cta": "Link u bio"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "beats": 4,
+      "lines": [
+        "{hook1}",
+        "{hook2}"
+      ]
+    },
+    {
+      "type": "footage",
+      "beats": 8,
+      "slot": "clip1",
+      "letterbox": false
+    },
+    {
+      "type": "title",
+      "beats": 5,
+      "title": "{line}"
+    },
+    {
+      "type": "cta",
+      "beats": 5,
+      "title": "{cta}",
+      "links": [
+        "{discord}"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "description": "Loading screen loop (~43 s, landscape, calm): gameplay with soft titles and logo; loops cleanly",
+  "brand": "godzilla",
+  "formats": [
+    "1080p"
+  ],
+  "music_gain": 0.8,
+  "vars": {
+    "t1": "Dobrodošli u grad",
+    "t2": "Poštuj pravila. Igraj ulogu.",
+    "t3": "Pomoć: /report ili Discord"
+  },
+  "scenes": [
+    {
+      "type": "logo",
+      "beats": 8,
+      "wordmark": "Godzilla Roleplay"
+    },
+    {
+      "type": "footage",
+      "beats": 12,
+      "slot": "clip1",
+      "title": "{t1}",
+      "letterbox": false,
+      "transition_kind": "fade"
+    },
+    {
+      "type": "footage",
+      "beats": 12,
+      "slot": "clip2",
+      "title": "{t2}",
+      "letterbox": false,
+      "transition_kind": "fade"
+    },
+    {
+      "type": "footage",
+      "beats": 12,
+      "slot": "clip3",
+      "title": "{t3}",
+      "letterbox": false,
+      "transition_kind": "fade"
+    },
+    {
+      "type": "logo",
+      "beats": 20,
+      "wordmark": "Godzilla Roleplay",
+      "transition_kind": "fade"
+    }
+  ]
+}

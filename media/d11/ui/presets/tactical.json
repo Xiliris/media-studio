@@ -1,0 +1,26 @@
+{
+  "format": "d11-ui-preset",
+  "schema": 1,
+  "id": "tactical",
+  "label": "D11 Tactical",
+  "description": "Serious and industrial: sharp cut corners, condensed type, low motion.",
+  "tokens": {
+    "color.primary": "#d6a13a", "color.secondary": "#9aa38a", "color.accent": "#d6a13a",
+    "color.success": "#7fbf4d", "color.warning": "#e0b23a", "color.danger": "#d9503f", "color.info": "#7fa3b8",
+    "color.bg": "#0b0c09", "color.surface": "#14160f", "color.surface2": "#1d2016",
+    "color.text": "#e4e2d6", "color.muted": "#9a9884", "color.border": "#3b3f2c",
+    "color.health": "#d9503f", "color.armor": "#7fa3b8", "color.hunger": "#d6a13a",
+    "color.thirst": "#6fb0b8", "color.stamina": "#7fbf4d", "color.stress": "#a58bd0",
+    "font.heading": "D11 Oswald", "font.body": "D11 Barlow", "font.mono": "Consolas",
+    "font.weightHeading": 600, "font.weightBody": 500, "font.size": 15, "font.tracking": 0.12, "font.caseHeading": "uppercase",
+    "radius.sm": 0, "radius.md": 0, "radius.lg": 0, "border.width": 2, "border.style": "solid",
+    "shape.panel": "cut", "shape.button": "cut",
+    "shadow.level": 1, "glow.strength": 0, "blur.amount": 0, "opacity.panel": 0.97,
+    "space.unit": 3.5, "space.density": "compact", "size.component": 0.95,
+    "icon.style": "solid", "icon.stroke": 2,
+    "motion.duration": 160, "motion.easing": "snappy", "motion.intensity": 0.5, "motion.reduced": false,
+    "sound.enabled": true, "sound.volume": 0.45, "sound.pack": "tactical",
+    "layout.nav": "tabs", "layout.toast": "top-center",
+    "effects.level": "reduced", "season.effects": true
+  }
+}

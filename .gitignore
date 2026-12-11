@@ -1,0 +1,23 @@
+# machine setup (recreated by setup.cmd)
+.venv/
+tools/node22/
+tools/hf/node_modules/
+__pycache__/
+*.pyc
+
+# outputs (delivered outside git)
+renders/
+qc/
+.hyperframes/cache/
+.hyperframes/artifacts/
+.hyperframes/video-state.json
+*.log
+*.err
+check*.json
+
+# local
+.env
+*.local.json
+
+# test projects stay local
+projects/test-*/

@@ -1,0 +1,49 @@
+/* Godzilla Roleplay brand layer. Paths are project-relative: studio.py copies this kit to assets/brand/. */
+@font-face { font-family: "Oswald Brand"; font-weight: 500; src: url("assets/brand/fonts/oswald-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Oswald Brand"; font-weight: 500; src: url("assets/brand/fonts/oswald-latin-ext-500-normal.woff2") format("woff2"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+@font-face { font-family: "Oswald Brand"; font-weight: 600; src: url("assets/brand/fonts/oswald-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Oswald Brand"; font-weight: 600; src: url("assets/brand/fonts/oswald-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+@font-face { font-family: "Oswald Brand"; font-weight: 700; src: url("assets/brand/fonts/oswald-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Oswald Brand"; font-weight: 700; src: url("assets/brand/fonts/oswald-latin-ext-700-normal.woff2") format("woff2"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+@font-face { font-family: "Barlow Brand"; font-weight: 400; src: url("assets/brand/fonts/barlow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Brand"; font-weight: 400; src: url("assets/brand/fonts/barlow-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+@font-face { font-family: "Barlow Brand"; font-weight: 600; src: url("assets/brand/fonts/barlow-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Brand"; font-weight: 600; src: url("assets/brand/fonts/barlow-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+
+:root {
+  --bg: #030303; --bg2: #0a0a0a; --card: #0d0d0f; --card2: #141418;
+  --line: #26262c; --line2: #34343c;
+  --text: #f2f2f4; --muted: #c9c9cf; --dim: #9a9aa2;
+  --accent: #e5202b; --accent2: #ff3b2f; --silver: #d9dbe0;
+  --ok: #34d399; --warn: #ffaa00; --bad: #ef4444;
+  --font-display: "Oswald Brand", "Oswald", sans-serif;
+  --font-body: "Barlow Brand", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --title-weight: 700; --title-case: uppercase; --title-track: 0.02em;
+  --kicker-track: 0.24em;
+  --radius: calc(var(--u) * 6);
+  --glow: 0 0 calc(var(--u) * 50) rgba(229, 32, 43, 0.45);
+}
+
+/* Background: near-black, red heat from below, hard vignette, diagonal scratches. */
+.bg-base { background: radial-gradient(90% 70% at 50% 110%, #3a0507 0%, #120203 45%, var(--bg) 75%); }
+.bg-grid {
+  background-image: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px calc(var(--u) * 46));
+  -webkit-mask-image: radial-gradient(80% 80% at 50% 50%, #000 20%, transparent 100%);
+          mask-image: radial-gradient(80% 80% at 50% 50%, #000 20%, transparent 100%);
+}
+.bg-pool-a { background: radial-gradient(closest-side, rgba(229, 32, 43, 0.30), transparent); }
+.bg-pool-b { background: radial-gradient(closest-side, rgba(255, 120, 60, 0.10), transparent); }
+
+/* Transition: red flash + black slam plates. */
+.tr-bar { background: linear-gradient(180deg, transparent, rgba(229, 32, 43, 0.85) 45%, #fff 50%, rgba(229, 32, 43, 0.85) 55%, transparent); box-shadow: 0 0 calc(var(--u) * 80) var(--accent); }
+.tr-veil { background: #000; }
+
+.accent-text { color: var(--accent); }
+.chip { border: 1px solid rgba(229, 32, 43, 0.5); background: rgba(13, 13, 15, 0.85); color: var(--silver); }
+.card { background: linear-gradient(180deg, var(--card2), var(--card)); border: 1px solid var(--line); border-left: calc(var(--u) * 5) solid var(--accent); box-shadow: 0 calc(var(--u) * 30) calc(var(--u) * 80) rgba(0, 0, 0, 0.6); }
+.card .card-ico { color: #fff; background: var(--accent); border: none; }
+.btn { background: linear-gradient(180deg, #d4101c, #8f0d14); color: #fff; box-shadow: var(--glow); }
+.logo-halo { background: radial-gradient(closest-side, rgba(229, 32, 43, 0.5), rgba(60, 5, 8, 0.3) 50%, transparent 72%); }
+.ring { border: calc(var(--u) * 3) solid var(--accent); box-shadow: 0 0 calc(var(--u) * 40) var(--accent); }
+.flash { background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(229, 32, 43, 0.45) 40%, transparent 70%); }

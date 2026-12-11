@@ -1,0 +1,26 @@
+{
+  "format": "d11-ui-preset",
+  "schema": 1,
+  "id": "modern",
+  "label": "D11 Modern",
+  "description": "Premium, modern and animated. The D11 Development visual identity.",
+  "tokens": {
+    "color.primary": "#1ea7ff", "color.secondary": "#c9d2dd", "color.accent": "#1ea7ff",
+    "color.success": "#3ddc84", "color.warning": "#f2c14e", "color.danger": "#ff5a4f", "color.info": "#5899df",
+    "color.bg": "#05080d", "color.surface": "#0b111a", "color.surface2": "#121b28",
+    "color.text": "#e8eef5", "color.muted": "#8d9aab", "color.border": "#223246",
+    "color.health": "#ff4d5e", "color.armor": "#4f8cff", "color.hunger": "#ffb547",
+    "color.thirst": "#2fd3d0", "color.stamina": "#5fdd8c", "color.stress": "#a98bff",
+    "font.heading": "D11 Barlow", "font.body": "D11 Barlow", "font.mono": "Consolas",
+    "font.weightHeading": 700, "font.weightBody": 500, "font.size": 16, "font.tracking": 0.04, "font.caseHeading": "uppercase",
+    "radius.sm": 8, "radius.md": 12, "radius.lg": 20, "border.width": 1, "border.style": "solid",
+    "shape.panel": "rounded", "shape.button": "rounded",
+    "shadow.level": 2, "glow.strength": 0.35, "blur.amount": 10, "opacity.panel": 0.94,
+    "space.unit": 4, "space.density": "normal", "size.component": 1,
+    "icon.style": "outline", "icon.stroke": 1.65,
+    "motion.duration": 300, "motion.easing": "smooth", "motion.intensity": 1, "motion.reduced": false,
+    "sound.enabled": true, "sound.volume": 0.5, "sound.pack": "soft",
+    "layout.nav": "sidebar", "layout.toast": "top-right",
+    "effects.level": "full", "season.effects": true
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "description": "Installation tutorial (~45 s, landscape): numbered steps with commands, config view, done + support",
+  "brand": "d11",
+  "formats": [
+    "1080p"
+  ],
+  "vars": {
+    "product": "d11_radial",
+    "s1": "Get it from your Cfx.re account (Portal > Granted assets)",
+    "s2": "Drop the folder into resources",
+    "c2": "resources/[d11]/{product}",
+    "s3": "Start it after your framework",
+    "c3": "ensure {product}",
+    "s4": "Restart: the database installs itself",
+    "c4": "restart {product}",
+    "s5": "Open the in-game config menu",
+    "c5": "/d11config"
+  },
+  "scenes": [
+    {
+      "type": "title",
+      "beats": 8,
+      "kicker": "Installation guide",
+      "title": "{product}",
+      "sub": "From download to running in five steps."
+    },
+    {
+      "type": "steps",
+      "beats": 22,
+      "kicker": "Steps",
+      "title": "Install",
+      "steps": [
+        {
+          "title": "{s1}"
+        },
+        {
+          "title": "{s2}",
+          "code": "{c2}"
+        },
+        {
+          "title": "{s3}",
+          "code": "{c3}"
+        },
+        {
+          "title": "{s4}",
+          "code": "{c4}"
+        },
+        {
+          "title": "{s5}",
+          "code": "{c5}"
+        }
+      ]
+    },
+    {
+      "type": "media",
+      "beats": 10,
+      "slot": "config",
+      "frame": "browser",
+      "kicker": "Configure",
+      "title": "Every option, in game",
+      "url": false
+    },
+    {
+      "type": "title",
+      "beats": 6,
+      "kicker": "Done",
+      "title": "You are live",
+      "sub": "Need help? Open a ticket on our Discord."
+    },
+    {
+      "type": "cta",
+      "beats": 8,
+      "title": "Support",
+      "links": [
+        "{discord}",
+        "{url}"
+      ]
+    }
+  ],
+  "notes": "Verify every step and command against the product's real docs before publishing (c5 is a placeholder command)."
+}

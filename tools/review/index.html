@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<title>Media Studio · Review</title>
+<style>
+:root { --bg:#07090e; --panel:#0d1119; --panel2:#121826; --line:#1f2838; --text:#e8eef7; --muted:#8a97ab; --acc:#1e9bff; --acc2:#4fd1ff; --warn:#f0b43c; --ok:#3ccf8e; --bad:#ff5a5a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 14px/1.45 "Segoe UI", system-ui, sans-serif; }
+button, select, input, textarea { font: inherit; color: inherit; }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-rows: 52px minmax(0, 1fr) auto; height: 100vh; }
+header { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+header .brand { font-weight: 700; letter-spacing: .08em; font-size: 13px; }
+header .brand b { color: var(--acc2); }
+select, .seg button, .btn { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.seg { display: inline-flex; gap: 0; }
+.seg button { border-radius: 0; }
+.seg button:first-child { border-radius: 8px 0 0 8px; } .seg button:last-child { border-radius: 0 8px 8px 0; }
+.seg button.on, .btn.on { background: #123459; border-color: var(--acc); color: #fff; }
+.status { margin-left: auto; color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 8px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.dot.busy { background: var(--warn); box-shadow: 0 0 8px var(--warn); }
+.stage { position: relative; overflow: hidden; background: #000; }
+.stage iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #000; pointer-events: none; }
+.stage .badge { position: absolute; left: 12px; top: 10px; font: 600 12px/1 Consolas, monospace; background: rgba(0,0,0,.6); padding: 6px 8px; border-radius: 6px; color: var(--acc2); }
+.stage .flash { position: absolute; right: 12px; top: 10px; font-size: 12px; background: rgba(30,155,255,.2); border: 1px solid var(--acc); padding: 6px 10px; border-radius: 6px; opacity: 0; transition: opacity .3s; }
+.stage .flash.on { opacity: 1; }
+aside { grid-row: 2 / 4; grid-column: 2; border-left: 1px solid var(--line); background: var(--panel); display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.composer { padding: 14px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+.composer .lbl { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+.composer textarea { width: 100%; min-height: 84px; resize: vertical; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+.composer textarea:focus { outline: none; border-color: var(--acc); }
+.row { display: flex; gap: 8px; align-items: center; }
+.btn.primary { background: var(--acc); border-color: var(--acc); color: #fff; font-weight: 600; }
+.notes { overflow: auto; padding: 8px 10px 20px; display: grid; gap: 8px; align-content: start; }
+.note { border: 1px solid var(--line); background: var(--panel2); border-radius: 10px; padding: 10px 12px; display: grid; gap: 6px; }
+.note.done { opacity: .55; }
+.note .hd { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.note .tc { font: 600 12px Consolas, monospace; color: var(--acc2); background: rgba(30,155,255,.12); border-radius: 6px; padding: 2px 6px; cursor: pointer; }
+.note .st { margin-left: auto; cursor: pointer; border: 1px solid var(--line); border-radius: 6px; padding: 1px 8px; }
+.note .st.open { color: var(--warn); border-color: rgba(240,180,60,.5); } .note .st.done { color: var(--ok); border-color: rgba(60,207,142,.5); }
+.note .x { cursor: pointer; color: var(--muted); }
+.note .tx { white-space: pre-wrap; }
+.note .rp { white-space: pre-wrap; border-left: 2px solid var(--acc); padding: 4px 0 4px 10px; color: #cfe6ff; font-size: 13px; }
+.note .rp b { color: var(--acc2); font-weight: 600; }
+.empty { color: var(--muted); padding: 16px; text-align: center; }
+footer { grid-column: 1; border-top: 1px solid var(--line); background: var(--panel); padding: 10px 14px 12px; display: grid; gap: 8px; }
+.ctrl { display: flex; align-items: center; gap: 8px; }
+.ctrl .time { font: 600 15px Consolas, monospace; min-width: 190px; }
+.ctrl .time small { color: var(--muted); font-weight: 400; }
+.ctrl .sp { flex: 1; }
+.ctrl .hint { color: var(--muted); font-size: 12px; }
+canvas#tl { width: 100%; height: 92px; display: block; border-radius: 8px; background: #0a0e16; cursor: pointer; }
+kbd { font: 11px Consolas, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; color: var(--text); }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">MEDIA STUDIO · <b>REVIEW</b></div>
+    <select id="proj"></select>
+    <div class="seg" id="ori"></div>
+    <div class="status"><span class="dot" id="dot"></span><span id="stat">spremno</span></div>
+  </header>
+  <div class="stage" id="stage">
+    <iframe id="frame" title="Kompozicija"></iframe>
+    <div class="badge" id="res"></div>
+    <div class="flash" id="flash">Osvježeno: nova verzija</div>
+  </div>
+  <aside>
+    <div class="composer">
+      <div class="lbl"><span>Bilješka na <b id="at">0.00 s</b> <span id="rangeTxt"></span></span><span><kbd>N</kbd> piši · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> sačuvaj</span></div>
+      <textarea id="txt" placeholder="Npr. ovaj prijelaz mi se ne sviđa, želim da logo dođe brže…"></textarea>
+      <div class="row"><label class="row" style="gap:6px;color:var(--muted);font-size:12px"><input type="checkbox" id="useRange"> za označeni dio (I/O)</label><span style="flex:1"></span><button class="btn primary" id="add">Dodaj bilješku</button></div>
+    </div>
+    <div class="notes" id="notes"></div>
+  </aside>
+  <footer>
+    <div class="ctrl">
+      <button class="btn" id="play" title="Space">▶ Pusti</button>
+      <button class="btn" id="back" title="←">⟨ kadar</button>
+      <button class="btn" id="fwd" title="→">kadar ⟩</button>
+      <div class="time" id="time">0.00 <small>/ 0.00 s</small></div>
+      <div class="seg" id="speed"><button data-s="0.25">¼×</button><button data-s="0.5">½×</button><button data-s="1" class="on">1×</button></div>
+      <button class="btn" id="loop" title="L">⟲ petlja I–O</button>
+      <button class="btn" id="mute">🔊</button>
+      <span class="sp"></span>
+      <span class="hint"><kbd>Space</kbd> pusti · <kbd>←</kbd><kbd>→</kbd> kadar · <kbd>Shift</kbd> 1 s · <kbd>I</kbd>/<kbd>O</kbd> početak/kraj · <kbd>L</kbd> petlja</span>
+    </div>
+    <canvas id="tl"></canvas>
+  </footer>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const FPS = 60;
+let projects = [], slug = "", ori = "", meta = null, tl = null, win = null, clips = [];
+let cur = 0, dur = 1, playing = false, speed = 1, loop = false, inT = null, outT = null, lastV = null, notes = [];
+let peaks = null, lastFrameT = 0, playStartWall = 0, playStartT = 0;
+const audio = new Audio();
+audio.preload = "auto";
+
+const api = (p, opt) => fetch(p, opt).then((r) => r.json());
+const fmt = (t) => (Math.max(0, t)).toFixed(2);
+function setStat(s, busy) { $("stat").textContent = s; $("dot").classList.toggle("busy", !!busy); }
+
+async function init() {
+  projects = await api("/api/projects");
+  const [hs, ho] = decodeURIComponent(location.hash.slice(1)).split("/");
+  $("proj").innerHTML = projects.map((p) => `<option value="${p.slug}">${p.slug}</option>`).join("");
+  slug = projects.some((p) => p.slug === hs) ? hs : (projects[0] || {}).slug;
+  $("proj").value = slug;
+  $("proj").onchange = () => { slug = $("proj").value; ori = ""; openProject(); };
+  openProject(ho);
+}
+
+function openProject(want) {
+  const p = projects.find((x) => x.slug === slug);
+  if (!p) return;
+  ori = p.orientations.includes(want) ? want : ori && p.orientations.includes(ori) ? ori : p.orientations[0];
+  $("ori").innerHTML = p.orientations.map((o) => `<button data-o="${o}" class="${o === ori ? "on" : ""}">${o === "16x9" ? "16:9" : "9:16"}</button>`).join("");
+  $("ori").querySelectorAll("button").forEach((b) => (b.onclick = () => { ori = b.dataset.o; openProject(ori); }));
+  history.replaceState(null, "", `#${slug}/${ori}`);
+  inT = outT = null; cur = 0; peaks = null;
+  load(true);
+  loadNotes();
+}
+
+async function load(first) {
+  setStat("učitavam…", true);
+  const wasPlaying = playing;
+  if (playing) pause();
+  meta = await api(`/api/meta?p=${slug}&o=${ori}`);
+  lastV = (await api(`/api/version?p=${slug}&o=${ori}`)).v;
+  dur = meta.duration || 1;
+  const f = $("frame");
+  f.style.width = meta.width + "px"; f.style.height = meta.height + "px";
+  fit();
+  $("res").textContent = `${meta.width}×${meta.height} · ${dur.toFixed(1)} s`;
+  f.onload = () => attach(wasPlaying, first);
+  f.src = `/projects/${slug}/${ori}/index.html?v=${lastV}`;
+  if (meta.audio) {
+    audio.src = `/projects/${slug}/${ori}/${meta.audio}?v=${lastV}`;
+    loadPeaks(audio.src);
+  } else audio.removeAttribute("src");
+}
+
+function attach(resume, first) {
+  win = $("frame").contentWindow;
+  const doc = win.document;
+  let tries = 0;
+  const wait = () => {
+    tl = win.__timelines && win.__timelines.main;
+    if (!tl && tries++ < 100) return setTimeout(wait, 50);
+    clips = [...doc.querySelectorAll(".clip")].filter((e) => !/^(AUDIO|VIDEO)$/.test(e.tagName))
+      .map((e) => ({ e, s: +e.dataset.start || 0, d: +e.dataset.duration || 0 }));
+    doc.querySelectorAll("audio,video").forEach((m) => { m.muted = true; try { m.pause(); } catch (_) {} });
+    (doc.fonts ? doc.fonts.ready : Promise.resolve()).then(() => {
+      seek(cur);
+      setTimeout(() => seek(cur), 120);
+      setStat(tl ? "spremno · uživo" : "nema timeline-a", !tl);
+      if (!first) { $("flash").classList.add("on"); setTimeout(() => $("flash").classList.remove("on"), 1800); }
+      if (resume) play();
+    });
+  };
+  wait();
+}
+
+function fit() {
+  if (!meta) return;
+  const st = $("stage").getBoundingClientRect();
+  const k = Math.min(st.width / meta.width, st.height / meta.height);
+  const f = $("frame");
+  f.style.transform = `translate(${(st.width - meta.width * k) / 2}px, ${(st.height - meta.height * k) / 2}px) scale(${k})`;
+}
+addEventListener("resize", () => { fit(); drawTL(); });
+
+function seek(t) {
+  cur = Math.min(Math.max(0, t), dur - 1e-3);
+  if (tl) {
+    tl.seek(cur, false);
+    for (const c of clips) c.e.style.visibility = cur >= c.s && cur < c.s + c.d ? "" : "hidden";
+    try { win.dispatchEvent(new win.CustomEvent("hf-seek", { detail: { time: cur, waitUntil() {} } })); } catch (_) {}
+  }
+  $("time").innerHTML = `${fmt(cur)} <small>/ ${fmt(dur)} s · kadar ${Math.round(cur * FPS)}</small>`;
+  $("at").textContent = fmt(cur) + " s";
+  drawTL();
+}
+
+function play() {
+  if (playing) return;
+  if (cur >= dur - 0.02) seek(loop && inT != null ? inT : 0);
+  playing = true;
+  $("play").textContent = "❚❚ Pauza";
+  playStartWall = performance.now(); playStartT = cur;
+  if (audio.src) { audio.currentTime = cur; audio.playbackRate = speed; audio.play().catch(() => {}); }
+  requestAnimationFrame(tick);
+}
+function pause() {
+  playing = false;
+  $("play").textContent = "▶ Pusti";
+  audio.pause();
+}
+function tick() {
+  if (!playing) return;
+  let t = audio.src && !audio.paused && speed === audio.playbackRate ? audio.currentTime : playStartT + (performance.now() - playStartWall) / 1000 * speed;
+  const end = loop && outT != null ? outT : dur;
+  if (t >= end) {
+    if (loop && inT != null) { t = inT; playStartWall = performance.now(); playStartT = t; if (audio.src) audio.currentTime = t; }
+    else { seek(dur - 1e-3); return pause(); }
+  }
+  seek(t);
+  requestAnimationFrame(tick);
+}
+
+$("play").onclick = () => (playing ? pause() : play());
+$("back").onclick = () => { pause(); seek(cur - 1 / FPS); };
+$("fwd").onclick = () => { pause(); seek(cur + 1 / FPS); };
+$("loop").onclick = () => { loop = !loop; $("loop").classList.toggle("on", loop); };
+$("mute").onclick = () => { audio.muted = !audio.muted; $("mute").textContent = audio.muted ? "🔇" : "🔊"; };
+$("speed").querySelectorAll("button").forEach((b) => (b.onclick = () => {
+  speed = +b.dataset.s; audio.playbackRate = speed; playStartWall = performance.now(); playStartT = cur;
+  $("speed").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+}));
+
+/* ---------------- timeline canvas */
+async function loadPeaks(src) {
+  try {
+    const buf = await (await fetch(src)).arrayBuffer();
+    const ac = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 2, 48000);
+    const ab = await ac.decodeAudioData(buf);
+    const ch = ab.getChannelData(0), N = 1600, step = Math.floor(ch.length / N);
+    peaks = new Float32Array(N);
+    for (let i = 0; i < N; i++) { let m = 0; for (let j = i * step; j < (i + 1) * step; j += 16) m = Math.max(m, Math.abs(ch[j])); peaks[i] = m; }
+    drawTL();
+  } catch (e) { peaks = null; }
+}
+function drawTL() {
+  const c = $("tl"), r = c.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  c.width = r.width * dpr; c.height = r.height * dpr;
+  const g = c.getContext("2d"); g.scale(dpr, dpr);
+  const Wd = r.width, Hd = r.height, X = (t) => (t / dur) * Wd;
+  g.clearRect(0, 0, Wd, Hd);
+  const cuts = [0, ...((meta && meta.cuts) || []), dur];
+  const scenes = (meta && meta.scenes) || [];
+  for (let i = 0; i < cuts.length - 1; i++) {
+    g.fillStyle = i % 2 ? "#0e1522" : "#111a2a";
+    g.fillRect(X(cuts[i]), 0, X(cuts[i + 1]) - X(cuts[i]), 22);
+    g.fillStyle = "#8a97ab"; g.font = "11px Segoe UI";
+    g.fillText(`${(scenes[i] && scenes[i].id) || "S" + (i + 1)}  ${cuts[i].toFixed(1)}s`, X(cuts[i]) + 6, 15);
+    g.fillStyle = "#24324a"; g.fillRect(X(cuts[i]), 0, 1, Hd);
+  }
+  if (peaks) {
+    g.fillStyle = "rgba(79,209,255,.35)";
+    const mid = 22 + (Hd - 22) / 2, amp = (Hd - 30) / 2;
+    for (let x = 0; x < Wd; x++) { const p = peaks[Math.floor((x / Wd) * peaks.length)] || 0; g.fillRect(x, mid - p * amp, 1, Math.max(1, p * amp * 2)); }
+  }
+  for (let s = 0; s <= dur; s += 1) { g.fillStyle = "rgba(255,255,255,.12)"; g.fillRect(X(s), Hd - (s % 5 ? 5 : 10), 1, s % 5 ? 5 : 10); }
+  if (inT != null || outT != null) {
+    const a = inT ?? 0, b = outT ?? dur;
+    g.fillStyle = "rgba(30,155,255,.14)"; g.fillRect(X(a), 22, X(b) - X(a), Hd - 22);
+    g.fillStyle = "#1e9bff"; g.fillRect(X(a), 22, 2, Hd - 22); g.fillRect(X(b) - 2, 22, 2, Hd - 22);
+  }
+  for (const n of notes) {
+    if (n.o && n.o !== ori) continue;
+    g.fillStyle = n.status === "done" ? "#3ccf8e" : "#f0b43c";
+    if (n.t2 != null) { g.globalAlpha = .25; g.fillRect(X(n.t), 22, X(n.t2) - X(n.t), Hd - 22); g.globalAlpha = 1; }
+    g.beginPath(); g.moveTo(X(n.t), 24); g.lineTo(X(n.t) - 6, 33); g.lineTo(X(n.t) + 6, 33); g.closePath(); g.fill();
+  }
+  g.fillStyle = "#fff"; g.fillRect(X(cur) - 1, 0, 2, Hd);
+}
+let dragging = false;
+const tlSeek = (e) => { const r = $("tl").getBoundingClientRect(); seek(((e.clientX - r.left) / r.width) * dur); if (playing) { playStartWall = performance.now(); playStartT = cur; if (audio.src) audio.currentTime = cur; } };
+$("tl").onpointerdown = (e) => { dragging = true; $("tl").setPointerCapture(e.pointerId); tlSeek(e); };
+$("tl").onpointermove = (e) => dragging && tlSeek(e);
+$("tl").onpointerup = () => (dragging = false);
+
+/* ---------------- notes */
+async function loadNotes() {
+  notes = await api(`/api/notes?p=${slug}`);
+  renderNotes(); drawTL();
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function renderNotes() {
+  const list = notes.filter((n) => !n.o || n.o === ori).sort((a, b) => a.t - b.t);
+  $("notes").innerHTML = list.length ? list.map((n) => `
+    <div class="note ${n.status}" data-id="${n.id}">
+      <div class="hd"><span class="tc" data-t="${n.t}">${fmt(n.t)}${n.t2 != null ? "–" + fmt(n.t2) : ""} s</span><span>${n.author === "claude" ? "Claude" : "ti"} · ${esc((n.created || "").replace("T", " ").slice(5, 16))}</span>
+        <span class="st ${n.status}" data-act="toggle">${n.status === "done" ? "riješeno" : "otvoreno"}</span><span class="x" data-act="del" title="Obriši">✕</span></div>
+      <div class="tx">${esc(n.text)}</div>
+      ${n.reply ? `<div class="rp"><b>Claude:</b> ${esc(n.reply)}</div>` : ""}
+    </div>`).join("") : `<div class="empty">Nema bilješki. Pauziraj na mjestu koje ne valja, pritisni <kbd>N</kbd> i napiši šta želiš.<br><br>Kad završiš, reci Claudeu: <b>„pogledaj bilješke“</b>.</div>`;
+}
+$("notes").onclick = async (e) => {
+  const tc = e.target.closest(".tc");
+  if (tc) { pause(); return seek(+tc.dataset.t); }
+  const act = e.target.dataset.act, card = e.target.closest(".note");
+  if (!act || !card) return;
+  const n = notes.find((x) => x.id === card.dataset.id);
+  if (act === "toggle") await api(`/api/notes/update?p=${slug}`, { method: "POST", body: JSON.stringify({ id: n.id, status: n.status === "done" ? "open" : "done" }) });
+  if (act === "del" && confirmDel(card)) await api(`/api/notes/update?p=${slug}`, { method: "POST", body: JSON.stringify({ id: n.id, delete: true }) });
+  loadNotes();
+};
+function confirmDel(card) { if (card.dataset.arm) return true; card.dataset.arm = 1; card.querySelector(".x").textContent = "obriši?"; setTimeout(() => { delete card.dataset.arm; const x = card.querySelector(".x"); if (x) x.textContent = "✕"; }, 2500); return false; }
+async function addNote() {
+  const text = $("txt").value.trim();
+  if (!text) return $("txt").focus();
+  const useR = $("useRange").checked && inT != null && outT != null;
+  await api(`/api/notes?p=${slug}&o=${ori}`, { method: "POST", body: JSON.stringify({ t: useR ? inT : cur, t2: useR ? outT : null, text }) });
+  $("txt").value = "";
+  loadNotes();
+}
+$("add").onclick = addNote;
+$("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); addNote(); } e.stopPropagation(); });
+$("txt").addEventListener("focus", () => pause());
+function rangeTxt() { $("rangeTxt").textContent = inT != null || outT != null ? `· I ${inT != null ? fmt(inT) : "–"} / O ${outT != null ? fmt(outT) : "–"}` : ""; }
+
+addEventListener("keydown", (e) => {
+  if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  const k = e.key.toLowerCase();
+  if (k === " ") { e.preventDefault(); playing ? pause() : play(); }
+  else if (k === "arrowleft") { pause(); seek(cur - (e.shiftKey ? 1 : 1 / FPS)); }
+  else if (k === "arrowright") { pause(); seek(cur + (e.shiftKey ? 1 : 1 / FPS)); }
+  else if (k === "home") seek(0);
+  else if (k === "end") seek(dur);
+  else if (k === "i") { inT = cur; if (outT != null && outT <= inT) outT = null; rangeTxt(); drawTL(); }
+  else if (k === "o") { outT = cur; if (inT != null && inT >= outT) inT = null; rangeTxt(); drawTL(); }
+  else if (k === "l") $("loop").click();
+  else if (k === "n") { e.preventDefault(); pause(); $("txt").focus(); }
+  else if (k === "escape") { inT = outT = null; rangeTxt(); drawTL(); }
+});
+
+/* live reload: Claude rebuilds -> the player reloads at the same time; replies show up by themselves */
+setInterval(async () => {
+  if (!slug) return;
+  try {
+    const v = (await api(`/api/version?p=${slug}&o=${ori}`)).v;
+    if (lastV !== null && v !== lastV) load(false);
+  } catch (_) { setStat("server ne odgovara", true); }
+}, 1500);
+setInterval(() => slug && loadNotes(), 4000);
+init();
+</script>
+</body>
+</html>

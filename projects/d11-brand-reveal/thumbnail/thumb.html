@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- D11 Brand Reveal — YouTube thumbnail (1280x720 layout, exported at 2x). Assets come from ../16x9/assets. -->
+<style>
+@font-face { font-family: Sora; font-weight: 800; src: url("../16x9/assets/fonts/sora-latin-800-normal.woff2"); }
+@font-face { font-family: Sora; font-weight: 600; src: url("../16x9/assets/fonts/sora-latin-600-normal.woff2"); }
+@font-face { font-family: JB; font-weight: 500; src: url("../16x9/assets/fonts/jetbrains-mono-latin-500-normal.woff2"); }
+html,body{margin:0;background:#000}
+.t{position:relative;width:1280px;height:720px;overflow:hidden;
+  background:radial-gradient(ellipse 55% 70% at 72% 48%,rgba(30,155,255,.28),transparent 70%),
+             radial-gradient(ellipse 120% 60% at 60% 120%,rgba(14,60,120,.45),transparent 60%),
+             linear-gradient(180deg,#02040a,#04070d 50%,#060c18)}
+.cone{position:absolute;left:600px;top:-60px;width:640px;height:520px;filter:blur(26px);opacity:.75;
+  background:linear-gradient(180deg,rgba(120,200,255,.35),rgba(30,155,255,.08) 60%,transparent);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
+.stage{position:absolute;inset:0;perspective:1400px}
+.ui{position:absolute;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));opacity:.9}
+.u1{left:700px;top:330px;width:260px;transform:rotateY(28deg) rotateZ(-2deg) translateZ(-200px);filter:blur(1.5px) drop-shadow(0 30px 40px rgba(0,0,0,.6));opacity:.4}
+.u2{left:1010px;top:80px;width:330px;transform:rotateY(-30deg) translateZ(-160px);filter:blur(1.2px) drop-shadow(0 30px 40px rgba(0,0,0,.6));opacity:.6}
+.u3{left:980px;top:470px;width:360px;transform:rotateY(-24deg) translateZ(-60px);opacity:.75}
+.logo{position:absolute;left:660px;top:150px;width:520px;filter:drop-shadow(0 0 40px rgba(30,155,255,.55)) drop-shadow(0 20px 40px rgba(0,0,0,.6))}
+.floor{position:absolute;left:640px;top:520px;width:560px;height:120px;border-radius:50%;filter:blur(30px);background:radial-gradient(closest-side,rgba(30,155,255,.45),transparent)}
+.txt{position:absolute;left:72px;top:150px}
+.eye{font-family:JB;font-size:22px;letter-spacing:.28em;color:#4fd1ff;margin-bottom:22px}
+h1{margin:0;font-family:Sora;font-weight:800;font-size:112px;line-height:.95;letter-spacing:-.02em;color:#f4f8fd;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+h1 em{font-style:normal;color:#38b6ff;text-shadow:0 0 40px rgba(30,155,255,.45)}
+.sub{margin-top:28px;font-family:Sora;font-weight:600;font-size:30px;color:#c9d6e6;letter-spacing:.01em}
+.bar{position:absolute;left:72px;top:122px;width:90px;height:4px;background:linear-gradient(90deg,#1e9bff,#4fd1ff)}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse 90% 85% at 50% 50%,transparent 60%,rgba(0,0,0,.55))}
+</style></head><body>
+<div class="t" id="t">
+  <div class="cone"></div>
+  <div class="stage">
+    <img class="ui u1" src="../16x9/assets/ui/tactical/form_settings.png">
+    <img class="ui u2" src="../16x9/assets/ui/modern/toast_success.png">
+    <img class="ui u3" src="../16x9/assets/ui/modern/slots.png">
+  </div>
+  <div class="floor"></div>
+  <img class="logo" src="../16x9/assets/img/logo.png">
+  <div class="bar"></div>
+  <div class="txt"><div class="eye">D11 DEVELOPMENT</div><h1>A NEW<br><em>STANDARD</em></h1><div class="sub">for FiveM development</div></div>
+  <div class="vig"></div>
+</div></body></html>

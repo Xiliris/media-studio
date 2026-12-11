@@ -1,0 +1,53 @@
+{
+  "description": "Social media ad (~20 s, either brand): hook, proof, 3 benefits, CTA",
+  "brand": "d11",
+  "formats": [
+    "vertical",
+    "1080p"
+  ],
+  "vars": {
+    "hook1": "Your server deserves",
+    "hook2": "better scripts.",
+    "b1": "Optimised",
+    "b2": "Supported",
+    "b3": "Updated",
+    "cta": "Shop now"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "beats": 5,
+      "lines": [
+        "{hook1}",
+        "{hook2}"
+      ]
+    },
+    {
+      "type": "media",
+      "beats": 8,
+      "slot": "hero",
+      "frame": "browser"
+    },
+    {
+      "type": "features",
+      "beats": 8,
+      "items": [
+        {
+          "title": "{b1}"
+        },
+        {
+          "title": "{b2}"
+        },
+        {
+          "title": "{b3}"
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "beats": 6,
+      "title": "{cta}",
+      "button": "{url}"
+    }
+  ]
+}

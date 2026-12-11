@@ -1,0 +1,74 @@
+{
+  "description": "Launch teaser (~25 s): punchy hook, logo hit, product reveal, features, CTA",
+  "brand": "d11",
+  "formats": [
+    "1080p",
+    "vertical"
+  ],
+  "vars": {
+    "product": "Radial",
+    "hook1": "Install once.",
+    "hook2": "Configure in-game.",
+    "f1": "Auto install",
+    "f2": "In-game config",
+    "f3": "Connected systems",
+    "f4": "Qbox · QBCore · ESX"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "beats": 6,
+      "lines": [
+        "{hook1}",
+        "{hook2}"
+      ]
+    },
+    {
+      "type": "logo",
+      "beats": 6,
+      "wordmark": "D11 Development",
+      "big": true
+    },
+    {
+      "type": "title",
+      "beats": 8,
+      "kicker": "Out now",
+      "title": "{product}",
+      "size": "xl"
+    },
+    {
+      "type": "features",
+      "beats": 10,
+      "title": "Built to work together",
+      "items": [
+        {
+          "title": "{f1}"
+        },
+        {
+          "title": "{f2}"
+        },
+        {
+          "title": "{f3}"
+        },
+        {
+          "title": "{f4}"
+        }
+      ]
+    },
+    {
+      "type": "media",
+      "beats": 8,
+      "slot": "ui1",
+      "frame": "browser"
+    },
+    {
+      "type": "cta",
+      "beats": 8,
+      "title": "Available now",
+      "button": "{url}",
+      "links": [
+        "{discord}"
+      ]
+    }
+  ]
+}
